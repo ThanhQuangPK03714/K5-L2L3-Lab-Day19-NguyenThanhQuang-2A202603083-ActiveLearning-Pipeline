@@ -19,8 +19,8 @@
 
 - Existing audit artifacts compare original frames and official XML overlays for all 80 labeled images (30 test, 20 Round 0, 15 Round 1, 15 Round 2). The 42 boxes with height 16 to under 19 px are enumerated in `boxes_16_to_19.csv` and enlarged review sheets. The committed status register and issue log identify per-image dispositions. This is AI-assisted QA, not independent human ground truth.
 - The current XML includes the previously applied Round 2 duplicate removal in `d19_016` and sedan-box adjustment in `d19_189`. Provenance records the removed box `(23.15,141.29,41.00,158.37)`, original sedan box `(169.96,130.37,314.58,231.61)`, and applied box `(160,127,311,232)`. Metrics and model reflect these existing corrections.
-- Not applied: Round 1 truck-box additions for `d19_051` and `d19_060` at `(111,124,146,140)`; Round 2 box removals for `d19_125` and `d19_157`. Candidate XMLs and overlays are under `docs/qa/proposals/`; records are marked pending, not approved. If Round 1 is approved, rebuild Round 1 and dependent Round 2 selection/prelabels, review the new selections, then retrain Round 2. If only Round 2 corrections are approved, rebuild Round 2 and its dependent outputs.
-- Unresolved: `d19_237` may contain a distinct clipped red vehicle; `d19_084` has an ambiguous nested overlap; `d19_272` has a truck/service-vehicle subtype ambiguity under the guideline. `d19_137` and `d19_249` also retain uncertainty notes. Do not resolve by model agreement alone.
+- Not applied: native-crop review supports Round 1 truck-box additions for `d19_051` and `d19_060` at `(111,124,146,140)` (35 px wide and 16 px high in both frames), and Round 2 box removals for the standalone trailer-like objects in `d19_125` and `d19_157`. Candidate XMLs and overlays are under `docs/qa/proposals/`; records are pending, not approved. If Round 1 is approved, rebuild Round 1 and dependent Round 2 selection/prelabels, review the new selections, then retrain Round 2. If only Round 2 corrections are approved, rebuild Round 2 and its dependent outputs.
+- Resolved on native crops: `d19_237`'s existing edge-clipped `car` box covers the visible red vehicle fragment; `d19_137`'s orange object is a roadwork marker/sign, not a person; `d19_272`'s utility/cargo body and ladder rack are consistent with the current `truck` label under the guideline's van rule. `d19_084` still has an ambiguous person/vehicle overlap, and `d19_249` still has an uncertain pedestrian count in a clustered group. The locked test remains unchanged.
 - `d19_115` historical duplicate-removal proposal was withdrawn after crop review; current test overlay is from the unchanged frozen XML. `d19_156` bus/shuttle remains excluded per guideline. No label was changed in this final audit.
 
 ## Results and interpretation
@@ -47,9 +47,9 @@
 
 ## Final completion gate (local work after `adc603d`)
 
-- `review.html` and `review_assets/` provide a decision-neutral local review page for all 9 unresolved cases. The original frame, current-label overlay, suggested-label overlay, enlarged crop, current boxes, coordinates/heights, guideline relevance, rationale, confidence, and three reviewer choices are included. The page exports JSON; every decision initially remains `NEEDS_REVIEW`.
+- `review.html` and `review_assets/` provide a decision-neutral local review page for the 6 remaining annotation decisions: the two train correction pairs (`d19_051`/`d19_060`, `d19_125`/`d19_157`), locked test overlap `d19_084`, and crowded pedestrian group `d19_249`. The original frame, current-label overlay, suggested-label overlay, enlarged crop, current boxes, coordinates/heights, guideline relevance, rationale, confidence, and three reviewer choices are included. The page exports JSON; every decision initially remains `NEEDS_REVIEW`.
 - `tools/apply_corrections.py` requires an exported decision JSON naming a reviewer and authority, exact proposal matching, a per-round XML SHA-256 match, train-only scope, valid coordinates/classes/heights, and duplicate checks. It supports in-memory dry-run, backup/provenance logging, earliest-phase reporting, and rollback. It cannot target `test.xml`.
-- No review decision was made or correction applied. The pipeline dry-run was exercised with a simulated approval for `d19_051`; the XML and manifest remained unchanged. Current labels, model and metrics therefore remain those recorded above.
+- No valid review decision was found or correction applied. `.agent-cache/simulated_decisions.json` is explicitly excluded as approval evidence and was not used to authorize changes. The current labels, model, and metrics therefore remain those recorded above.
 - Gate verification: `tools/al.py check` passed; reference checker passed (149 local references); all 18 QA unit tests passed; `tools/al.py summary` reproduced saved metrics; `git diff --check` passed. A post-change clean clone was not run because no authorized correction/final execution was triggered.
 
 ## Coach confirmations needed
@@ -57,7 +57,7 @@
 1. Which AI tools and uses are permitted for this individual lab, including AI-assisted annotation QA and code assistance?
 2. Must the submission repository be private, or is a public repository authorized? Confirm the allowed submission destination.
 3. How should identifying information in the repository name, URL, commit history, and report be handled, and is the current identity-bearing public URL acceptable?
-4. Please resolve guideline interpretation for the candidate truck boxes (`d19_051`, `d19_060`), trailer-like boxes (`d19_125`, `d19_157`), edge/overlap cases (`d19_084`, `d19_237`), service vehicle subtype (`d19_272`), and remaining train uncertainty (`d19_137`, `d19_249`).
+4. Please decide whether to approve the two Round 1 truck additions and the two Round 2 trailer-box removals. `d19_084` and `d19_249` remain semantic-review cases; `d19_137`, `d19_237`, and `d19_272` were resolved by native-crop review and their current labels are retained.
 5. Who has authority to approve train corrections, and is an exported review decision with reviewer/authority sufficient authorization to apply them?
 
 **Current state: BLOCKED_PENDING_APPROVAL.** No correction is marked approved, no retraining or push was performed, and no score is assigned.

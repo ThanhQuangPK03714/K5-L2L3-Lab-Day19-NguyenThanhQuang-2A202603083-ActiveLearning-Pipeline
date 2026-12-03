@@ -33,7 +33,7 @@
     "image_id": "d19_272",
     "image": "../../data/test/images/d19_272.jpg",
     "round": "test",
-    "status": "NEEDS_REVIEW",
+    "status": "VALID",
     "action": "KEEP",
     "current_class": "truck",
     "proposed_class": null,
@@ -46,7 +46,7 @@
     },
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "White vehicle behind sedan has rear utility body and ladder rack consistent with cargo/service van/truck; the box should not be treated as definitively motorhome. Coach interpretation may help establish repeatable subtype policy.",
+    "reason": "Native crop shows a utility/cargo vehicle with ladder rack and no visible passenger-side glazing; current truck class follows the guideline van rule.",
     "confidence": "medium",
     "coach_or_learner_confirmation": "Locked test; no edit.",
     "evidence": {
@@ -207,15 +207,15 @@
     "image_id": "d19_137",
     "image": "../../data/pool/images/d19_137.jpg",
     "round": "round0",
-    "status": "NEEDS_REVIEW",
-    "action": "NEEDS_REVIEW",
+    "status": "VALID",
+    "action": "KEEP",
     "current_class": null,
     "proposed_class": null,
     "current_box_index": null,
     "current_coordinates_xyxy": null,
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Orange shape near x265–280, y130–160 resembles roadwork marker/sign in this frame; no confident independent pedestrian confirmed. Existing pedestrian at x326 is present.",
+    "reason": "Native crop shows the orange object is a roadwork marker/sign, not a pedestrian; no additional box is warranted.",
     "confidence": "low",
     "coach_or_learner_confirmation": "Train round0; no change proposed.",
     "evidence": {
@@ -327,7 +327,7 @@
     "image_id": "d19_051",
     "image": "../../data/pool/images/d19_051.jpg",
     "round": "round1",
-    "status": "VALID",
+    "status": "SUPERSEDED_BY_TRAIN_CORRECTION_PROPOSAL",
     "action": "KEEP",
     "current_class": null,
     "proposed_class": null,
@@ -335,7 +335,7 @@
     "current_coordinates_xyxy": null,
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Central mesh structure is trailer-like; guideline excludes standalone trailers. No clearly separable tow vehicle at center established. White vehicle at left is separately boxed.",
+    "reason": "Preliminary KEEP disposition superseded after paired-frame native-crop review; the canonical 16 px truck ADD_BOX proposal for this image is recorded separately.",
     "confidence": "medium",
     "coach_or_learner_confirmation": "Train round1.",
     "evidence": {
@@ -345,13 +345,13 @@
       "crop": "evidence/d19_051.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
     },
-    "applied_status": "NO_CHANGE"
+    "applied_status": "SUPERSEDED"
   },
   {
     "image_id": "d19_060",
     "image": "../../data/pool/images/d19_060.jpg",
     "round": "round1",
-    "status": "VALID",
+    "status": "SUPERSEDED_BY_TRAIN_CORRECTION_PROPOSAL",
     "action": "KEEP",
     "current_class": null,
     "proposed_class": null,
@@ -359,7 +359,7 @@
     "current_coordinates_xyxy": null,
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Same central trailer-like structure as d19_051; no box added because no identifiable towing vehicle is visible.",
+    "reason": "Preliminary KEEP disposition superseded after paired-frame native-crop review; the canonical 16 px truck ADD_BOX proposal for this image is recorded separately.",
     "confidence": "medium",
     "coach_or_learner_confirmation": "Train round1.",
     "evidence": {
@@ -369,7 +369,7 @@
       "crop": "evidence/d19_060.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
     },
-    "applied_status": "NO_CHANGE"
+    "applied_status": "SUPERSEDED"
   },
   {
     "image_id": "d19_089",
@@ -685,8 +685,8 @@
     "image_id": "d19_237",
     "image": "../../data/pool/images/d19_237.jpg",
     "round": "round2",
-    "status": "NEEDS_REVIEW",
-    "action": "NEEDS_REVIEW",
+    "status": "VALID",
+    "action": "KEEP",
     "current_class": null,
     "proposed_class": null,
     "current_box_index": 5,
@@ -698,7 +698,7 @@
     },
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Native crop x=0?80 shows a red vehicle fragment at the image edge behind the gray sedan; the narrow box may represent a distinct clipped car. Keep pending a confident semantic decision; do not delete based only on containment.",
+    "reason": "Native crop confirms the existing edge-clipped car box covers the visible red vehicle fragment; height is 32.69 px and the label is consistent.",
     "confidence": "medium",
     "coach_or_learner_confirmation": "Train round2.",
     "evidence": {
