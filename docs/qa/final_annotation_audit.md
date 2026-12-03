@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-Reviewed all 30 test, 20 round 0, 15 round 1, and 15 round 2 images against the official XML. Original and official annotation overlays were compared for all 80 at overview scale. The issue log gives detailed findings for priority cases, with selected native-resolution crops and overlays. XML, class, geometry, split, selection, and hash checks were run. Model proposals were treated as candidates only. This AI-assisted review is not an independent human ground-truth audit and cannot prove 100% completeness or localization accuracy.
+Reviewed all 30 test, 20 round 0, 15 round 1, and 15 round 2 images against the official XML. Original and official annotation overlays were compared for all 80 at overview scale. The 42 boxes with heights from 16 to under 19 px were enumerated from current XML and inspected in enlarged crops. The issue log gives detailed findings for priority cases, with selected native-resolution crops and overlays. XML, class, geometry, split, selection, and hash checks were run. Model proposals were treated as candidates only. This AI-assisted review is not an independent human ground-truth audit and cannot prove 100% completeness or localization accuracy.
 
 ## Counts and hashes
 
@@ -19,7 +19,8 @@ Reviewed all 30 test, 20 round 0, 15 round 1, and 15 round 2 images against the 
 - Official train annotations changed: **one duplicate box removed and one box adjusted** (275 boxes before; 274 after). Test annotation and SHA-256 remain unchanged. Round 2 model/results, final model, round3 selection, and round3 prelabels were regenerated from the corrected Round 2 labels.
 - Resolved review: test image `d19_115`, box index 2 `car` `(213,128,261,163)`. A native-resolution overlay confirms a separate partly occluded vehicle behind/right of the sedan, with its own roof/glazing and rear lamp. Retain the locked test annotation; no metrics were recalculated.
 - Round 2 correction: in `d19_016`, one nested duplicate was removed while retaining the outer box around the single tree-occluded vehicle. In `d19_189`, the separate small background-car box was retained and the sedan box was adjusted to `(160,127,311,232)` to include the visible body while excluding shadow.
-- Other cases needing review: `d19_084`, `d19_125`, `d19_137`, `d19_156`, `d19_157`, `d19_237`, `d19_249`, and `d19_272`. See `issues.csv` and `corrections_proposed.json`.
+- Proposed train-label actions not applied: `d19_051` and `d19_060` each have a candidate 16 px truck box; `d19_125` and `d19_157` each have a proposed trailer-only box removal. Complete proposal XML and overlays are in `proposals/`; any accepted Round 1 change requires rebuilding downstream rounds.
+- Other cases needing review: `d19_084`, `d19_137`, `d19_230`, `d19_237`, `d19_249`, and `d19_272`. `d19_156` was reviewed and the existing passenger-car labels were retained; the bus/shuttle candidate is excluded by guideline.
 - No additional high-confidence corrections were made from overview-only review. Overlap scores and model agreement are not semantic proof.
 
 ## Evidence

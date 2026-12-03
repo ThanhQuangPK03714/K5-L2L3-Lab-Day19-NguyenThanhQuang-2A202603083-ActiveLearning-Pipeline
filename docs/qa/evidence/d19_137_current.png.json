@@ -1,0 +1,9 @@
+{
+  "image_id": "d19_137",
+  "source_image": "data/pool/images/d19_137.jpg",
+  "source_image_sha256": "cafcb2ea4dc0694ba80c738a2dbd329af23a5cdc75cce73773d378e92d659e2d",
+  "source_xml": "labels/round0.xml",
+  "source_xml_sha256": "dad121b5de735dd49e805a25427cc4eeee40cdffb7786353768b91c3ce0d0f6c",
+  "box_count": 2,
+  "rendered_overlay": "d19_137_current.png"
+}

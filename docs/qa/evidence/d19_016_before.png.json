@@ -1,0 +1,9 @@
+{
+  "image_id": "d19_016",
+  "source_image": "data/pool/images/d19_016.jpg",
+  "source_image_sha256": "1eb42aa8efc9ab7039e91ece6570f89830589dba5a135fa52391f1892404f511",
+  "source_xml": "docs/qa/evidence/d19_016_before_round2.xml",
+  "source_xml_sha256": "cab072a84f85c10662db9196c5741953bd85f77156384e752bdbb8d311d5df6d",
+  "box_count": 2,
+  "rendered_overlay": "d19_016_before.png"
+}

@@ -1,0 +1,9 @@
+{
+  "image_id": "d19_051",
+  "source_image": "data/pool/images/d19_051.jpg",
+  "source_image_sha256": "60af47f514830fe9a7b9b24ea39d205cb43966e0cbd1a885276a89ebd0fe9995",
+  "source_xml": "docs/qa/proposals/round1_review.xml",
+  "source_xml_sha256": "d5232e7ca7e0719b0d843c0ee09f6dc5cf9aa187b41526e9cd281dbf2d3a28de",
+  "box_count": 4,
+  "rendered_overlay": "d19_051_round1_added.png"
+}

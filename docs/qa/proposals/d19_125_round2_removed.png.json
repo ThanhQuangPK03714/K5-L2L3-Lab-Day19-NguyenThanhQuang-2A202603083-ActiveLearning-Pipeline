@@ -1,0 +1,9 @@
+{
+  "image_id": "d19_125",
+  "source_image": "data/pool/images/d19_125.jpg",
+  "source_image_sha256": "2d35167b5b4c78f6232e27893c96aa03dce1e1bfb65a81ae0951931fb66a77f5",
+  "source_xml": "docs/qa/proposals/round2_review.xml",
+  "source_xml_sha256": "da72b508b27678732052df5babf7593fec6ae6d077acc31a93d280f753f58a58",
+  "box_count": 0,
+  "rendered_overlay": "d19_125_round2_removed.png"
+}

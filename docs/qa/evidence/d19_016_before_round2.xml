@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <image id="2" name="d19_016.jpg" width="480" height="300">
+    <box label="car" xtl="0.00" ytl="137.42" xbr="41.74" ybr="160.25" occluded="0" z_order="0" />
+    <box label="car" xtl="23.15" ytl="141.29" xbr="41.00" ybr="158.37" occluded="0" z_order="0" />
+  </image>
+</annotations>

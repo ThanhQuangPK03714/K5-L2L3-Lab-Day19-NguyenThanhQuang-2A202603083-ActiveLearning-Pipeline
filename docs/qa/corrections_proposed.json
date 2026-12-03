@@ -16,22 +16,24 @@
     },
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Native-resolution overlay confirms the box encloses a separate partly occluded vehicle behind/right of the sedan, with its own roof/glazing and rear lamp. The box is distinct from the sedan.",
+    "reason": "Current test XML overlay is rendered from the locked test XML. Prior duplicate-removal proposal was withdrawn after native crop review; the test annotation and hash remain unchanged.",
     "confidence": "high",
     "coach_or_learner_confirmation": "Locked test retained; prior duplicate claim withdrawn. No metric change.",
     "evidence": {
       "original": "../../data/test/images/d19_115.jpg",
-      "current_overlay": null,
-      "proposed_overlay": "evidence/d19_115_proposed.jpg",
+      "current_overlay": "evidence/d19_115_current.png",
+      "proposed_overlay": null,
       "crop": "evidence/d19_115.jpg",
-      "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+      "note": "Null fields mean that no separate committed asset is available; they are not links.",
+      "historical_rejected_proposal": "evidence/d19_115_historical_rejected_proposal.jpg"
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_272",
     "image": "../../data/test/images/d19_272.jpg",
     "round": "test",
-    "status": "GUIDELINE_AMBIGUITY",
+    "status": "NEEDS_REVIEW",
     "action": "KEEP",
     "current_class": "truck",
     "proposed_class": null,
@@ -53,7 +55,9 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_272.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "issue_type": "GUIDELINE_AMBIGUITY",
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_266",
@@ -76,7 +80,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_253",
@@ -99,7 +104,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_037",
@@ -122,7 +128,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_042",
@@ -145,7 +152,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_024",
@@ -168,7 +176,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_280",
@@ -191,7 +200,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_137",
@@ -214,30 +224,32 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_137.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_156",
     "image": "../../data/pool/images/d19_156.jpg",
     "round": "round0",
-    "status": "NEEDS_REVIEW",
-    "action": "ADD_BOX",
+    "status": "VALID",
+    "action": "KEEP",
     "current_class": null,
     "proposed_class": null,
     "current_box_index": null,
     "current_coordinates_xyxy": null,
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Two dark vehicle shapes are partly visible at the extreme left; current XML has no box there. Need native-resolution confirmation of object identity and ≥16 px height; do not infer hidden portions.",
+    "reason": "Native left-edge crop confirms a dark transit bus/shuttle (excluded by guideline). Existing boxes cover the visible Prius and distant passenger car; no ADD_BOX is warranted.",
     "confidence": "medium",
-    "coach_or_learner_confirmation": "Train round0; no coordinates proposed pending exact edge measurement.",
+    "coach_or_learner_confirmation": "No edit; verified against guideline.",
     "evidence": {
       "original": "../../data/pool/images/d19_156.jpg",
-      "current_overlay": null,
+      "current_overlay": "evidence/d19_156_current.png",
       "proposed_overlay": null,
-      "crop": "evidence/d19_156.jpg",
+      "crop": "evidence/d19_156_bus_crop.png",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_234",
@@ -260,7 +272,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_197",
@@ -283,7 +296,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_249",
@@ -306,7 +320,8 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_249.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_051",
@@ -329,7 +344,8 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_051.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_060",
@@ -352,7 +368,8 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_060.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_089",
@@ -375,7 +392,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_271",
@@ -398,7 +416,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_188",
@@ -421,7 +440,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_177",
@@ -444,7 +464,8 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_230",
@@ -467,14 +488,15 @@
       "proposed_overlay": null,
       "crop": null,
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_125",
     "image": "../../data/pool/images/d19_125.jpg",
     "round": "round2",
-    "status": "NEEDS_REVIEW",
-    "action": "NEEDS_REVIEW",
+    "status": "PROPOSED_PENDING_COACH",
+    "action": "REMOVE_BOX",
     "current_class": "car",
     "proposed_class": null,
     "current_box_index": 0,
@@ -486,23 +508,39 @@
     },
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Central dark frame-like object could be a trailer/equipment; guideline excludes standalone trailers and only permits a visible identifiable tow vehicle. Current crop does not establish a separate car.",
+    "reason": "Native-resolution comparison shows a dark open-frame wheeled object with no separately identifiable tow vehicle in this frame. Guideline excludes standalone trailers. REMOVE_BOX is proposed for Coach review and has not been applied to official labels.",
     "confidence": "medium",
-    "coach_or_learner_confirmation": "Train round2; hold for Coach/human review.",
+    "coach_or_learner_confirmation": "Pending Coach review; proposal only.",
     "evidence": {
       "original": "../../data/pool/images/d19_125.jpg",
-      "current_overlay": null,
-      "proposed_overlay": null,
+      "current_overlay": "evidence/d19_125_current.png",
+      "proposed_overlay": "proposals/d19_125_round2_removed.png",
       "crop": "evidence/d19_125.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_coordinates_xyxy": null,
+    "history": [
+      {
+        "stage": "PROPOSED_PENDING_COACH",
+        "action": "REMOVE_BOX",
+        "before_class": "car",
+        "before": {
+          "xtl": 232.68,
+          "ytl": 132.69,
+          "xbr": 277.55,
+          "ybr": 166.37
+        },
+        "after": null
+      }
+    ],
+    "applied_status": "NOT_APPLIED"
   },
   {
     "image_id": "d19_157",
     "image": "../../data/pool/images/d19_157.jpg",
     "round": "round2",
-    "status": "NEEDS_REVIEW",
-    "action": "NEEDS_REVIEW",
+    "status": "PROPOSED_PENDING_COACH",
+    "action": "REMOVE_BOX",
     "current_class": "car",
     "proposed_class": null,
     "current_box_index": 1,
@@ -514,16 +552,32 @@
     },
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Central frame-like road object resembles the object in d19_125; trailer vs tow vehicle is not clear enough for a class decision from this frame.",
+    "reason": "Native-resolution comparison shows a dark open-frame wheeled object with no separately identifiable tow vehicle in this frame. Guideline excludes standalone trailers. REMOVE_BOX is proposed for Coach review and has not been applied to official labels.",
     "confidence": "medium",
-    "coach_or_learner_confirmation": "Train round2; hold for Coach/human review.",
+    "coach_or_learner_confirmation": "Pending Coach review; proposal only.",
     "evidence": {
       "original": "../../data/pool/images/d19_157.jpg",
-      "current_overlay": null,
-      "proposed_overlay": null,
+      "current_overlay": "evidence/d19_157_current.png",
+      "proposed_overlay": "proposals/d19_157_round2_removed.png",
       "crop": "evidence/d19_157.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_coordinates_xyxy": null,
+    "history": [
+      {
+        "stage": "PROPOSED_PENDING_COACH",
+        "action": "REMOVE_BOX",
+        "before_class": "car",
+        "before": {
+          "xtl": 226.23,
+          "ytl": 138.12,
+          "xbr": 254.95,
+          "ybr": 162.54
+        },
+        "after": null
+      }
+    ],
+    "applied_status": "NOT_APPLIED"
   },
   {
     "image_id": "d19_008",
@@ -546,7 +600,8 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_008.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_189",
@@ -570,34 +625,58 @@
     "coach_or_learner_confirmation": "Retained as a distinct visible object; Round 2 outputs were regenerated after correcting the sedan box.",
     "evidence": {
       "original": "../../data/pool/images/d19_189.jpg",
-      "current_overlay": null,
-      "proposed_overlay": "evidence/d19_189_proposed.jpg",
+      "current_overlay": "evidence/d19_189_current.jpg",
+      "proposed_overlay": null,
       "crop": "evidence/d19_189.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_016",
     "image": "../../data/pool/images/d19_016.jpg",
     "round": "round2",
-    "status": "CORRECTED",
-    "action": "REMOVE_DUPLICATE",
-    "current_class": null,
+    "status": "APPLIED",
+    "action": "REMOVE_BOX",
+    "current_class": "car",
     "proposed_class": null,
-    "current_box_index": null,
-    "current_coordinates_xyxy": null,
+    "current_box_index": 1,
+    "current_coordinates_xyxy": {
+      "xtl": 23.15,
+      "ytl": 141.29,
+      "xbr": 41.0,
+      "ybr": 158.37
+    },
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Native crop confirms one tree-occluded vehicle. Kept the outer box spanning both visible portions and removed the nested duplicate box.",
+    "reason": "Removed nested duplicate car box (23.15,141.29,41.00,158.37); retained box (0.00,137.42,41.74,160.25). Before and after overlays are generated from the corresponding XML versions.",
     "confidence": "high",
     "coach_or_learner_confirmation": "Applied to labels/round2.xml; Round 2 was retrained and dependent outputs regenerated.",
     "evidence": {
       "original": "../../data/pool/images/d19_016.jpg",
-      "current_overlay": null,
+      "current_overlay": "evidence/d19_016_after.png",
       "proposed_overlay": null,
       "crop": "evidence/d19_016.jpg",
-      "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+      "note": "Null fields mean that no separate committed asset is available; they are not links.",
+      "before_overlay": "evidence/d19_016_before.png",
+      "historical_xml": "evidence/d19_016_before_round2.xml"
+    },
+    "applied_coordinates_xyxy": null,
+    "history": [
+      {
+        "stage": "APPLIED",
+        "action": "REMOVE_BOX",
+        "before_class": "car",
+        "before": {
+          "xtl": 23.15,
+          "ytl": 141.29,
+          "xbr": 41.0,
+          "ybr": 158.37
+        },
+        "after": null
+      }
+    ],
+    "applied_status": "APPLIED"
   },
   {
     "image_id": "d19_237",
@@ -616,16 +695,17 @@
     },
     "proposed_coordinates_xyxy": null,
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "A narrow box at the extreme left overlaps the larger left-edge car box; could be a second clipped vehicle or duplicate fragment. Visual resolution insufficient.",
+    "reason": "Native crop x=0?80 shows a red vehicle fragment at the image edge behind the gray sedan; the narrow box may represent a distinct clipped car. Keep pending a confident semantic decision; do not delete based only on containment.",
     "confidence": "medium",
     "coach_or_learner_confirmation": "Train round2.",
     "evidence": {
       "original": "../../data/pool/images/d19_237.jpg",
-      "current_overlay": null,
+      "current_overlay": "evidence/d19_237_current.png",
       "proposed_overlay": null,
-      "crop": "evidence/d19_237.jpg",
+      "crop": "evidence/d19_237_left_edge_crop.png",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_093",
@@ -648,7 +728,8 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_093.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_133",
@@ -676,22 +757,23 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_133.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_status": "NO_CHANGE"
   },
   {
     "image_id": "d19_189",
     "image": "../../data/pool/images/d19_189.jpg",
     "round": "round2",
-    "status": "CORRECTED",
+    "status": "APPLIED",
     "action": "UPDATE_BOX",
     "current_class": "car",
     "proposed_class": null,
     "current_box_index": 1,
     "current_coordinates_xyxy": {
-      "xtl": 160.0,
-      "ytl": 127.0,
-      "xbr": 311.0,
-      "ybr": 232.0
+      "xtl": 169.96,
+      "ytl": 130.37,
+      "xbr": 314.58,
+      "ybr": 231.61
     },
     "proposed_coordinates_xyxy": {
       "xtl": 160.0,
@@ -700,16 +782,40 @@
       "ybr": 232.0
     },
     "guideline": "docs/GUIDELINE.md §1–3 (class, visible extent, threshold, occlusion, trailer); §4–5 (visual review/duplicate checks)",
-    "reason": "Measured the visible sedan extent on the native 480×300 image and updated the box to include the roof/windshield, left mirror/body, and visible lower bumper while excluding road shadow. The separate small background-car box was retained.",
+    "reason": "Restored provenance: the original sedan box was (169.96,130.37,314.58,231.61); current box (160,127,311,232) follows the visible body edges and excludes road shadow. Separate background-car box is retained.",
     "confidence": "high",
     "coach_or_learner_confirmation": "Applied to labels/round2.xml; Round 2 was retrained and dependent outputs regenerated.",
     "evidence": {
       "original": "../../data/pool/images/d19_189.jpg",
-      "current_overlay": null,
-      "proposed_overlay": "evidence/d19_189_proposed.jpg",
+      "current_overlay": "evidence/d19_189_current.jpg",
+      "proposed_overlay": null,
       "crop": "evidence/d19_189.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
-    }
+    },
+    "applied_coordinates_xyxy": {
+      "xtl": 160.0,
+      "ytl": 127.0,
+      "xbr": 311.0,
+      "ybr": 232.0
+    },
+    "history": [
+      {
+        "stage": "APPLIED",
+        "before": {
+          "xtl": 169.96,
+          "ytl": 130.37,
+          "xbr": 314.58,
+          "ybr": 231.61
+        },
+        "after": {
+          "xtl": 160.0,
+          "ytl": 127.0,
+          "xbr": 311.0,
+          "ybr": 232.0
+        }
+      }
+    ],
+    "applied_status": "APPLIED"
   },
   {
     "image_id": "d19_084",
@@ -731,6 +837,95 @@
       "proposed_overlay": null,
       "crop": "evidence/d19_084.jpg",
       "note": "Null fields mean that no separate committed asset is available; they are not links."
+    },
+    "applied_status": "NO_CHANGE"
+  },
+  {
+    "image_id": "d19_051",
+    "image": "../../data/pool/images/d19_051.jpg",
+    "round": "round1",
+    "status": "PROPOSED_PENDING_COACH",
+    "action": "ADD_BOX",
+    "current_class": null,
+    "proposed_class": "truck",
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": {
+      "xtl": 111.0,
+      "ytl": 124.0,
+      "xbr": 146.0,
+      "ybr": 140.0
+    },
+    "applied_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md truck-class and visible-extent/16 px rules",
+    "reason": "A white, windowless cargo box truck is visible behind the sedan. Measured visible extent candidate (111,124)-(146,140), height 16 px; only visible pixels are boxed. Candidate is exactly at the minimum-height boundary, so Coach review is requested.",
+    "confidence": "medium",
+    "confidence_rationale": "Truck body silhouette and cargo-box panels are recognizable; vertical extent is borderline at 16 px.",
+    "coach_or_learner_confirmation": "Pending Coach review; proposal only. Round 1 change would require rebuilding Round 1 and every dependent round.",
+    "applied_status": "NOT_APPLIED",
+    "history": [
+      {
+        "stage": "PROPOSED_PENDING_COACH",
+        "action": "ADD_BOX",
+        "before": null,
+        "after": {
+          "xtl": 111.0,
+          "ytl": 124.0,
+          "xbr": 146.0,
+          "ybr": 140.0
+        }
+      }
+    ],
+    "evidence": {
+      "original": "../../data/pool/images/d19_051.jpg",
+      "current_overlay": "evidence/d19_051_current.png",
+      "proposed_overlay": "proposals/d19_051_round1_added.png",
+      "crop": "evidence/d19_051_detail.png",
+      "note": "Proposal only; official XML unchanged."
+    }
+  },
+  {
+    "image_id": "d19_060",
+    "image": "../../data/pool/images/d19_060.jpg",
+    "round": "round1",
+    "status": "PROPOSED_PENDING_COACH",
+    "action": "ADD_BOX",
+    "current_class": null,
+    "proposed_class": "truck",
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": {
+      "xtl": 111.0,
+      "ytl": 124.0,
+      "xbr": 146.0,
+      "ybr": 140.0
+    },
+    "applied_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md truck-class and visible-extent/16 px rules",
+    "reason": "A white, windowless cargo box truck is visible behind the sedan. Measured visible extent candidate (111,124)-(146,140), height 16 px; only visible pixels are boxed. Candidate is exactly at the minimum-height boundary, so Coach review is requested.",
+    "confidence": "medium",
+    "confidence_rationale": "Truck body silhouette and cargo-box panels are recognizable; vertical extent is borderline at 16 px.",
+    "coach_or_learner_confirmation": "Pending Coach review; proposal only. Round 1 change would require rebuilding Round 1 and every dependent round.",
+    "applied_status": "NOT_APPLIED",
+    "history": [
+      {
+        "stage": "PROPOSED_PENDING_COACH",
+        "action": "ADD_BOX",
+        "before": null,
+        "after": {
+          "xtl": 111.0,
+          "ytl": 124.0,
+          "xbr": 146.0,
+          "ybr": 140.0
+        }
+      }
+    ],
+    "evidence": {
+      "original": "../../data/pool/images/d19_060.jpg",
+      "current_overlay": "evidence/d19_060_current.png",
+      "proposed_overlay": "proposals/d19_060_round1_added.png",
+      "crop": "evidence/d19_060_detail.png",
+      "note": "Proposal only; official XML unchanged."
     }
   }
 ]

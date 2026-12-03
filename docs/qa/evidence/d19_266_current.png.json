@@ -1,0 +1,9 @@
+{
+  "image_id": "d19_266",
+  "source_image": "data/test/images/d19_266.jpg",
+  "source_image_sha256": "d3452a390a4f00d3ba808b44ca9dbb04244589dd2fab264d9e8ca819c87e1dff",
+  "source_xml": "labels/test.xml",
+  "source_xml_sha256": "da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776",
+  "box_count": 9,
+  "rendered_overlay": "d19_266_current.png"
+}

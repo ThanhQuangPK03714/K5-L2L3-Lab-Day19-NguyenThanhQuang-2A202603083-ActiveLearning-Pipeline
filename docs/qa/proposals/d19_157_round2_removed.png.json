@@ -1,0 +1,9 @@
+{
+  "image_id": "d19_157",
+  "source_image": "data/pool/images/d19_157.jpg",
+  "source_image_sha256": "35d1d36ced08b02129b79de06e7ebd02b2e35051b61a3c38734f012bd1145a93",
+  "source_xml": "docs/qa/proposals/round2_review.xml",
+  "source_xml_sha256": "da72b508b27678732052df5babf7593fec6ae6d077acc31a93d280f753f58a58",
+  "box_count": 2,
+  "rendered_overlay": "d19_157_round2_removed.png"
+}

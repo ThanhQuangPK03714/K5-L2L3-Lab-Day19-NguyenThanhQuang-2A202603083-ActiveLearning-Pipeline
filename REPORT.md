@@ -26,10 +26,10 @@ Các phase dùng cùng test, weight khởi tạo và cấu hình 50 epoch, imgsz
 
 | Vòng | Ảnh đã duyệt / được chọn | Box giữ / chỉnh / đổi lớp / thêm / xóa | Ghi chú |
 |---|---:|---|---|
-| round1 | 15 / 15 | 68 / 0 / 0 / 1 / 4 | `d19_051` và `d19_060` cần chú ý phương tiện lớn bị che; các box hiển thị và trường hợp chưa rõ được ghi trong hồ sơ QC. |
+| round1 | 15 / 15 | 68 / 0 / 0 / 1 / 4 | Ảnh gốc cho thấy xe tải thùng trắng bị che phía sau sedan ở `d19_051` và `d19_060`; box đề xuất cao đúng 16 px, đang chờ Coach duyệt. Chưa áp dụng và chưa dùng cho model/metrics hiện tại. |
 | round2 | 15 / 15 | 50 / 1 / 0 / 2 / 3 | Sau rà soát, bỏ box lồng trùng ở `d19_016` và chỉnh box sedan `d19_189`; giữ box riêng của xe phía sau. Các ảnh này và thay đổi đã được tính lại trong kết quả Round 2. |
 
-Cộng lại 120/126 box pre-label được giữ nguyên trước correction QA. Sau rà soát native, Round 2 có thêm một box xóa trùng và một box chỉnh tọa độ; thống kê hiện hành là 50 giữ nguyên, 1 chỉnh, 0 đổi lớp, 2 thêm, 3 xóa theo bộ đếm importer. Lượt rà AI đã so sánh ảnh gốc và overlay XML cho cả 80 ảnh. Box nhỏ ở `d19_115` thuộc một xe riêng bị sedan che khuất; nhận định duplicate đã được rút lại. Test vẫn khóa và không có metric nào được tính lại. `d19_084` và một số ảnh train còn có trường hợp cần xem xét. Phương pháp, trạng thái theo ảnh và correction được ghi tại [docs/qa/final_annotation_audit.md](docs/qa/final_annotation_audit.md). Đây không phải là kiểm định ground truth độc lập bởi con người.
+Cộng lại 120/126 box pre-label được giữ nguyên trước correction QA. Sau rà soát native, Round 2 có thêm một box xóa trùng và một box chỉnh tọa độ; thống kê hiện hành là 50 giữ nguyên, 1 chỉnh, 0 đổi lớp, 2 thêm, 3 xóa theo bộ đếm importer. Lượt rà AI đã so sánh ảnh gốc và overlay XML cho cả 80 ảnh. Box nhỏ ở `d19_115` thuộc một xe riêng bị sedan che khuất; nhận định duplicate đã được rút lại. Test vẫn khóa. Trong lượt QA này không có thay đổi XML chính thức hay tái tạo metric. `d19_125` và `d19_157` có đề xuất bỏ box trailer đứng riêng; `d19_237` còn chưa kết luận. Các đề xuất chưa áp dụng và không phản ánh model/metrics hiện hành. Phương pháp, trạng thái theo ảnh và correction được ghi tại [docs/qa/final_annotation_audit.md](docs/qa/final_annotation_audit.md). Đây không phải là kiểm định ground truth độc lập bởi con người.
 
 ## 4. Phân tích
 
