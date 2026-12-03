@@ -1,45 +1,42 @@
-# Báo cáo Day 19 · Active learning
+# B?o c?o Day 19 ? Active learning
 
-Giữ các đề mục và điền nội dung vào từng chỗ trống. Nếu chưa có dữ liệu, điền `N/A` và lý do. Giữ thông tin cá nhân ngoài báo cáo.
+**Minh b?ch v? AI:** B?i ???c th?c hi?n c?ng AI Agent theo ngo?i l? AI do Key Coach cho ph?p (ng??i h?c x?c nh?n). Agent ch?y suy lu?n v? hu?n luy?n tr?n m?y, t?o v? r? nh?n theo ?nh c?ng guideline. ??y kh?ng ph?i thao t?c g?n nh?n th? c?ng hay ki?m ??nh ground truth ??c l?p b?i con ng??i; ng??i h?c c?n xem l?i nh?n tr??c khi d?ng nh? d? li?u chu?n. Repository ???c gi? public theo x?c nh?n Coach m? ng??i h?c cung c?p. B?o c?o kh?ng ch?a th?ng tin c? nh?n.
 
-## 1. Dữ liệu
+## 1. D? li?u
 
-- **Weight khởi tạo** …
-- **Số ảnh test và số box theo từng lớp** (`car`, `truck`, `pedestrian`) …
-- **Cách tôi chọn 20 ảnh vòng 0 và lý do** …
-- **Quy ước tôi tự thêm khi gán nhãn** (kèm ID ảnh nếu có) …
+- **Weight kh?i t?o:** `yolo26n.pt` (COCO), ch?n tr??c baseline v? ph? h?p b? nh? GPU 4 GB.
+- **Test:** 30 ?nh t? ba recording, 108 box: car 88, truck 7, pedestrian 13. B? test ???c ??ng b?ng v? commit tr??c baseline/train; SHA-256 c?a XML: `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`.
+- **V?ng 0:** d?ng nguy?n l?a ch?n `al.py init --seed 42` ? 20 ?nh chia ??u qua b?y recording c?a pool, tr?nh hai ?nh c?ng ?o?n c?ch nhau d??i 3 gi?y. C?ch l?y m?u t?o ?i?m b?t ??u ph? r?ng thay v? t?p trung v?o m?t ?o?n.
+- **Quy ??c di?n gi?i ???c ?p d?ng:** pickup c? th?ng th?p g?n `car`; xe k?o/?o?n trailer kh?ng g?n; xe bu?t ho?c shuttle c? l?n b?; camper kh?ng th?y r? xe k?o th? b?, motorhome t? h?nh g?n `car`. V? d? ?? ghi nh?n trong h? s? AI: pickup d19_037, d19_220; camper/motorhome d19_272. ??y l? c?ch di?n gi?i theo guideline v? ?nh, kh?ng ph?i ngo?i l? ???c Coach x?c nh?n ri?ng.
+- **T?nh to?n v?n d? li?u:** 288 ?nh 480?300 kh?p SHA-256 manifest; kh?ng c? ?nh tr?ng byte, test/pool kh?ng tr?ng recording.
 
-## 2. Kết quả từng phase
+## 2. K?t qu? t?ng phase
 
-Dán bảng từ `results/summary.md` sau khi chạy `python3 tools/al.py summary`.
+| Model | ?nh train | mAP50 | Precision | Recall | F1 | AP50 car | AP50 truck | AP50 pedestrian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | 0 | 0.648 | 0.816 | 0.741 | 0.777 | 0.842 | 0.465 | 0.635 |
+| round0 | 20 | 0.746 | 0.868 | 0.731 | 0.794 | 0.861 | 0.709 | 0.668 |
+| round1 | 35 | 0.768 | 0.882 | 0.833 | 0.857 | 0.911 | 0.752 | 0.642 |
+| round2 | 50 | 0.738 | 0.832 | 0.824 | 0.828 | 0.903 | 0.615 | 0.695 |
 
-**AP50** đo chất lượng phát hiện của từng lớp ở ngưỡng [IoU](docs/GUIDELINE.md#2-cách-vẽ-box) 0,50. **mAP50** là trung bình AP50 của các lớp có nhãn trong bộ test. Dấu `–` nghĩa là chỉ số chưa xác định, chẳng hạn AP50 của một lớp không có nhãn test.
+??nh gi? d?ng c?ng test c? ??nh, c?ng weight kh?i t?o v? c?ng c?u h?nh 50 epoch, imgsz 640, batch 8, freeze 23, AdamW. K?t qu? train subset trong log kh?ng ???c d?ng thay cho ch? s? test.
 
-…
+## 3. T?ng v?ng active learning
 
-## 3. Từng vòng active learning
-
-Dùng số ảnh trong `selections/roundN.txt` làm mẫu số. Lấy số box từ `labels/roundN.edits.json`. Nếu còn ảnh chưa duyệt, ghi lý do.
-
-| Vòng | Số ảnh đã duyệt / số ảnh được chọn | Số box giữ / chỉnh / đổi lớp / thêm / xóa | ID ảnh bất định tiêu biểu và vì sao model phân vân |
+| V?ng | S? ?nh ?? duy?t / s? ?nh ???c ch?n | Box gi? / ch?nh / ??i l?p / th?m / x?a | ID ?nh b?t ??nh ti?u bi?u v? l? do |
 |---|---:|---|---|
-| round1 | … | … | … |
-| round2 | … | … | … |
+| round1 | 15 / 15 | 68 / 0 / 0 / 1 / 4 | d19_051: ?? xu?t truck ch?ng l?n sedan; d19_060: c?c box ch?ng sai l?n c?m xe, c?n th?m pickup tr?ng ? m?p ?nh. |
+| round2 | 15 / 15 | 52 / 0 / 0 / 2 / 2 | d19_008: ng??i ?i b? c?nh SUV b? pre-label b? s?t; d19_133: xe t?i giao h?ng b? b? s?t; d19_093: bus b? g?n truck v? box truck tr?ng sedan. |
 
-Nếu đã hoàn thành vòng 3, thêm một dòng vào bảng.
+## 4. Ph?n t?ch
 
-## 4. Phân tích
+- T? baseline ??n round2, mAP50 t?ng 0.090 (0.648 ? 0.738). AP50 car t?ng 0.061 (0.842 ? 0.903), truck t?ng 0.150 (0.465 ? 0.615), pedestrian t?ng 0.060 (0.635 ? 0.695). Truck t?ng nhi?u nh?t nh?ng v?n th?p nh?t ? round2; test ch? c? 7 truck, n?n m?t s? l?i l?p/box l?m AP dao ??ng m?nh. Round1 ??t mAP50 cao nh?t (0.768); th?m nh?n kh?ng l?m metric t?ng ??u.
+- **B? s?t:** round2 c? 11 FN car, 2 FN truck v? 6 FN pedestrian. V? d? d19_266 c? ng??i trong c?m ng??i/xe ?ang b? che; d? ?o?n kh?ng kh?p m?t box pedestrian chu?n ? IoU 0.50. C?nh ??ng v? che khu?t c? th? l?m gi?m recall.
+- **Nh?n nh?m:** round2 c? 12 FP car, 3 FP truck v? 3 FP pedestrian. ? d19_253, m?t box pedestrian d? ?o?n v?o ng??i ng?i tr?n xe ??p t?i m?p ph?i; guideline kh?ng t?nh ng??i ?i xe ??p l? pedestrian. ??y l? m?t v? d? nh?m l?p/??i t??ng.
+- V?ng 0 ???c ch?n b?ng l?y m?u ph? recording v?i seed c? ??nh; Round1/2 do thu?t to?n uncertainty/diversity c?a lab ch?n sau model. C?c v?ng sau c? c? c?nh giao l?, xe xa/nh? v? xe ch?ng l?p nh? d19_008, d19_019, d19_133, kh?c m?c ti?u ph? r?ng c?a v?ng 0.
 
-- **So sánh model sau train với baseline COCO** (dùng AP50 theo từng lớp nếu có) …
-- Lớp nào cải thiện nhiều nhất, lớp nào kém nhất và vì sao? …
-- **Lỗi theo ID ảnh** (một ví dụ bỏ sót và một ví dụ nhận nhầm nếu có, kèm giả thuyết cho từng lỗi) …
-- Ảnh model chọn khác gì so với ảnh tôi tự chọn ở vòng 0? …
+## 5. Gi?i h?n
 
-Tìm dự đoán theo ID trong `results/roundN/test_predictions.csv`. Trong `preview.jpg`, box xanh là nhãn test và box đỏ là dự đoán. CSV và preview chỉ hiện dự đoán có độ tin cậy từ 0,25. AP50 còn tính dự đoán dưới ngưỡng này.
-
-Nếu `fn = 0` (bỏ sót) hoặc `fp = 0` (nhận nhầm) trong `metrics.json`, ghi `N/A` cho loại lỗi tương ứng, ví dụ `N/A (FP = 0)`.
-
-## 5. Giới hạn
-
-- Bộ test 30 ảnh từ ba đoạn ghi giới hạn cách tôi diễn giải kết quả như thế nào? …
-- Tôi dừng ở vòng nào, vì sao và sẽ làm gì nếu có thêm hai giờ? …
+- Test ch? g?m 30 ?nh t? ba recording v? c? ph?n b? l?p l?ch (88 car, 7 truck, 13 pedestrian). C?c ?nh li?n k? c? t??ng quan th? gi?c; k?t qu? kh?ng ??i di?n m?i ?i?u ki?n ???ng s?, v? kh?ng ?? ?? k?t lu?n t?ng qu?t ho?c ? ngh?a th?ng k?.
+- D?ng sau round2 theo ph?m vi b?i; ?? hu?n luy?n v?i t?ng c?ng 50 ?nh m?i ???c ch?n. N?u c? th?m hai gi?, ?u ti?n m?t l??t ki?m ??nh ??c l?p b?i ng??i g?n nh?n tr?n test/box kh? v? ??i chi?u l?i c?c d? ?o?n sai; ch? ti?p t?c round3 n?u Coach/protocol y?u c?u.
+- C?c s? li?u th? hi?n ch?t l??ng so v?i nh?n test hi?n c?. V? nh?n ???c t?o/r? b?ng AI Agent v? ch?a c? audit ??c l?p c?a con ng??i, metric c?ng ch?u gi?i h?n v? ?? tin c?y ground truth.
