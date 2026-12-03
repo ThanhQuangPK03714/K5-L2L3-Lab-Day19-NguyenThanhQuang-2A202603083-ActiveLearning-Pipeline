@@ -17,7 +17,6 @@
   </image>
   <image id="2" name="d19_016.jpg" width="480" height="300">
     <box label="car" xtl="0.00" ytl="137.42" xbr="41.74" ybr="160.25" occluded="0" z_order="0" />
-    <box label="car" xtl="23.15" ytl="141.29" xbr="41.00" ybr="158.37" occluded="0" z_order="0" />
   </image>
   <image id="3" name="d19_019.jpg" width="480" height="300">
     <box label="car" xtl="128.62" ytl="148.88" xbr="197.39" ybr="177.24" occluded="0" z_order="0" />
@@ -55,7 +54,7 @@
   </image>
   <image id="10" name="d19_189.jpg" width="480" height="300">
     <box label="car" xtl="168.09" ytl="139.99" xbr="189.92" ybr="159.87" occluded="0" z_order="0" />
-    <box label="car" xtl="169.96" ytl="130.37" xbr="314.58" ybr="231.61" occluded="0" z_order="0" />
+    <box label="car" xtl="160.00" ytl="127.00" xbr="311.00" ybr="232.00" occluded="0" z_order="0" />
   </image>
   <image id="11" name="d19_190.jpg" width="480" height="300">
     <box label="car" xtl="188.62" ytl="134.29" xbr="271.38" ybr="198.16" occluded="0" z_order="0" />

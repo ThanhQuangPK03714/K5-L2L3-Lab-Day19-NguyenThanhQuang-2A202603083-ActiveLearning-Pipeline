@@ -1,6 +1,6 @@
 # Phương pháp hỗ trợ AI và khả năng tái lập
 
-Bài làm được thực hiện với AI Agent theo ngoại lệ mentor do người học xác nhận. Không ghi nhận thao tác AI là thao tác gán/duyệt thủ công của con người. Người học xác nhận Coach cho phép giữ repository public trong phiên thực hiện này. Không thay lịch sử upstream, không ghi tên thật hoặc MSSV vào báo cáo; các commit mới dùng bí danh GitHub và noreply.
+Bài làm được thực hiện với AI Agent theo cho phép sử dụng AI của mentor do người học xác nhận. Không ghi nhận thao tác AI là thao tác gán/duyệt thủ công của con người. Chưa có xác nhận của Coach rằng ngoại lệ public bao gồm tên thật hoặc MSSV trong URL repo; không suy diễn rằng đã có ngoại lệ như vậy. Không thay lịch sử upstream, không ghi tên thật hoặc MSSV vào báo cáo; các commit mới dùng bí danh GitHub và noreply.
 
 ## Dữ liệu và nhãn
 
@@ -10,7 +10,7 @@ YOLO11m COCO ở kích thước inference 960 và RT-DETR-l COCO ở 640 sinh �
 
 Các ví dụ thực tế: pickup ở `d19_037` và `d19_220` là car; trailer phía sau không gán. Ở `d19_272`, nhãn truck cho xe có thân tiện ích/thang nóc được giữ lại; subtype cần Coach xác nhận vì guideline không nêu motorhome rõ ràng. `d19_106` và `d19_184` có biển báo bị model nhận nhầm thành xe. `d19_116` và `d19_195` có trụ cứu hỏa bị nhận nhầm thành người. `d19_137` có cone bị nhận thành người; công nhân thật được RT-DETR phát hiện và xác nhận bằng crop. Người đang ngồi trên xe đạp ở mép phải `d19_253` không thuộc pedestrian. Capo xe quay bị cả hai detector nhận nhầm thành car ở nhiều ảnh và được loại.
 
-Các giới hạn được giữ công khai: hình nhỏ sát 16px có thể khác nhau 1–2px khi xác định cạnh; `d19_115` có ứng viên box trùng và vẫn giữ nguyên vì test đã khóa; subtype của xe ở `d19_272` cần xác nhận theo guideline. Chưa có kiểm định nhãn độc lập bởi con người; không tuyên bố accuracy/completeness 100%.
+Các giới hạn được giữ công khai: hình nhỏ sát 16px có thể khác nhau 1–2px khi xác định cạnh; crop native của `d19_115` cho thấy box nhỏ là xe riêng bị sedan che khuất, nên giữ nguyên bộ test đã khóa; box sedan ở `d19_189` đã được chỉnh sau khi đo trên ảnh native và pipeline Round 2 đã chạy lại. Subtype của xe ở `d19_272` cần xác nhận theo guideline. Chưa có kiểm định nhãn độc lập bởi con người; không tuyên bố accuracy/completeness 100%.
 
 ## Protocol chính thức
 
