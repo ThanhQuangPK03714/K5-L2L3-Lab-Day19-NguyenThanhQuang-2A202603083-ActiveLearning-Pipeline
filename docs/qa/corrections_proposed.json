@@ -533,7 +533,8 @@
         "after": null
       }
     ],
-    "applied_status": "NOT_APPLIED"
+    "applied_status": "NOT_APPLIED",
+    "source_xml_sha256": "4b13f4144ce1351a1c6c13633d1f1537f654a73f023314906b4ef949233fccff"
   },
   {
     "image_id": "d19_157",
@@ -577,7 +578,8 @@
         "after": null
       }
     ],
-    "applied_status": "NOT_APPLIED"
+    "applied_status": "NOT_APPLIED",
+    "source_xml_sha256": "4b13f4144ce1351a1c6c13633d1f1537f654a73f023314906b4ef949233fccff"
   },
   {
     "image_id": "d19_008",
@@ -676,7 +678,8 @@
         "after": null
       }
     ],
-    "applied_status": "APPLIED"
+    "applied_status": "APPLIED",
+    "source_xml_sha256": "4b13f4144ce1351a1c6c13633d1f1537f654a73f023314906b4ef949233fccff"
   },
   {
     "image_id": "d19_237",
@@ -815,7 +818,8 @@
         }
       }
     ],
-    "applied_status": "APPLIED"
+    "applied_status": "APPLIED",
+    "source_xml_sha256": "4b13f4144ce1351a1c6c13633d1f1537f654a73f023314906b4ef949233fccff"
   },
   {
     "image_id": "d19_084",
@@ -882,7 +886,8 @@
       "proposed_overlay": "proposals/d19_051_round1_added.png",
       "crop": "evidence/d19_051_detail.png",
       "note": "Proposal only; official XML unchanged."
-    }
+    },
+    "source_xml_sha256": "69c23728630a660e2c65d4fd0687d36214dc2d4ad83025caac57fe067ec2d03d"
   },
   {
     "image_id": "d19_060",
@@ -926,6 +931,7 @@
       "proposed_overlay": "proposals/d19_060_round1_added.png",
       "crop": "evidence/d19_060_detail.png",
       "note": "Proposal only; official XML unchanged."
-    }
+    },
+    "source_xml_sha256": "69c23728630a660e2c65d4fd0687d36214dc2d4ad83025caac57fe067ec2d03d"
   }
 ]

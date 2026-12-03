@@ -1,4 +1,4 @@
-# Final quality report
+﻿# Final quality report
 
 ## State and provenance
 
@@ -9,7 +9,7 @@
 
 ## Data, model, and locked test
 
-- `tools/al.py check` passes over the kit's 288-image manifest/splits and local data. There are 258 pool and 30 test images; the source set remains 480 × 300. This audit did not edit source images or manifest.
+- `tools/al.py check` passes over the kit's 288-image manifest/splits and local data. There are 258 pool and 30 test images; the source set remains 480 Ã— 300. This audit did not edit source images or manifest.
 - Test XML remains 30 images / 108 boxes and SHA-256 `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`. Git history places its frozen commit `11d4118` before baseline/training outputs. Test labels were not modified or used for training or model selection.
 - Current train labels are 20 / 15 / 15 images and 44 / 69 / 53 boxes for rounds 0 / 1 / 2 (166 total). Current round 2 XML SHA-256 is `4b13f4144ce1351a1c6c13633d1f1537f654a73f023314906b4ef949233fccff`.
 - `models/final.pt` SHA-256 is `19334eceffaeb3401b75143d9befde1d62282eb7aa3231bd155f1a2e48d7706c`, matching the current Round 2 metric record. Train-label hashes, locked-test hash and phase provenance are recorded in `results/round2/metrics.json`.
@@ -31,7 +31,7 @@
 
 ## Verification performed
 
-- Working tree: `python -X utf8 tools/al.py check` — PASS; `python -X utf8 docs/qa/check_references.py` — PASS, 138 references; `python -X utf8 -m unittest discover -s docs/qa -p 'test_*.py' -v` — PASS, 11 tests; `python -X utf8 tools/al.py summary` — PASS; `git diff --check` — PASS.
+- Working tree: `python -X utf8 tools/al.py check` â€” PASS; `python -X utf8 docs/qa/check_references.py` â€” PASS, 138 references; `python -X utf8 -m unittest discover -s docs/qa -p 'test_*.py' -v` â€” PASS, 11 tests; `python -X utf8 tools/al.py summary` â€” PASS; `git diff --check` â€” PASS.
 - A detached clean clone of the final audit commit was made under the system temp directory. The kit check, reference checker (148), unit tests (11), summary regeneration, UTF-8 decode, tracked-credential pattern scan, and `git diff --check` passed there. It was clean before checks.
 - Hash/selection/XML/edit-count/model/result checks are included in `tools/al.py check`. Phase selection lists match their recorded score outputs, cross-round IDs do not leak, the test checkpoint predates results, and result summary values match metrics.
 - Evidence references resolve (138). UTF-8 decoding was used for project text inspected. A limited scan for common credential/token and private-key patterns found no match; this is not a comprehensive secret scanner.
@@ -44,3 +44,20 @@
 2. Coach: decide whether the existing public repository/identity exception is authorized and confirm the correct submission destination. Do not push while this is unresolved.
 3. Coach/learner: decide on the explicitly proposed annotation corrections; only train-correcting approvals trigger the documented dependency-aware retraining sequence.
 4. Human reviewer: independently review annotations if required for submission. This report does not convert AI findings into human-review evidence.
+
+## Final completion gate (local work after `adc603d`)
+
+- `review.html` and `review_assets/` provide a decision-neutral local review page for all 9 unresolved cases. The original frame, current-label overlay, suggested-label overlay, enlarged crop, current boxes, coordinates/heights, guideline relevance, rationale, confidence, and three reviewer choices are included. The page exports JSON; every decision initially remains `NEEDS_REVIEW`.
+- `tools/apply_corrections.py` requires an exported decision JSON naming a reviewer and authority, exact proposal matching, a per-round XML SHA-256 match, train-only scope, valid coordinates/classes/heights, and duplicate checks. It supports in-memory dry-run, backup/provenance logging, earliest-phase reporting, and rollback. It cannot target `test.xml`.
+- No review decision was made or correction applied. The pipeline dry-run was exercised with a simulated approval for `d19_051`; the XML and manifest remained unchanged. Current labels, model and metrics therefore remain those recorded above.
+- Gate verification: `tools/al.py check` passed; reference checker passed (149 local references); all 18 QA unit tests passed; `tools/al.py summary` reproduced saved metrics; `git diff --check` passed. A post-change clean clone was not run because no authorized correction/final execution was triggered.
+
+## Coach confirmations needed
+
+1. Which AI tools and uses are permitted for this individual lab, including AI-assisted annotation QA and code assistance?
+2. Must the submission repository be private, or is a public repository authorized? Confirm the allowed submission destination.
+3. How should identifying information in the repository name, URL, commit history, and report be handled, and is the current identity-bearing public URL acceptable?
+4. Please resolve guideline interpretation for the candidate truck boxes (`d19_051`, `d19_060`), trailer-like boxes (`d19_125`, `d19_157`), edge/overlap cases (`d19_084`, `d19_237`), service vehicle subtype (`d19_272`), and remaining train uncertainty (`d19_137`, `d19_249`).
+5. Who has authority to approve train corrections, and is an exported review decision with reviewer/authority sufficient authorization to apply them?
+
+**Current state: BLOCKED_PENDING_APPROVAL.** No correction is marked approved, no retraining or push was performed, and no score is assigned.
