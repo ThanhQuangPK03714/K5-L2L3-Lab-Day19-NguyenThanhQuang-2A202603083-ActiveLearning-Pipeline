@@ -1,6 +1,8 @@
 # Báo cáo Day 19 — Active Learning
 
-**Minh bạch về AI:** Bài làm có sử dụng AI Agent theo ngoại lệ đã được ghi nhận trong [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md). AI hỗ trợ suy luận, huấn luyện, tạo gợi ý và rà nhãn theo ảnh cùng guideline; đây không phải là gán nhãn thủ công hay kiểm định ground truth độc lập bởi con người. Nhãn hiện chưa được một người rà độc lập toàn bộ. Không dùng bộ test để chọn model hoặc tối ưu siêu tham số.
+**Minh bạch về AI:** Người học ghi nhận đã được mentor cho phép sử dụng AI, nhưng repository không kèm bằng chứng độc lập về phạm vi cho phép; cần Coach/người học xác nhận quy định áp dụng trước khi nộp. AI hỗ trợ suy luận, huấn luyện, tạo gợi ý và rà nhãn theo ảnh cùng guideline; đây không phải là gán nhãn thủ công hay kiểm định ground truth độc lập bởi con người. Nhãn hiện chưa được một người rà độc lập toàn bộ. Không dùng bộ test để chọn model hoặc tối ưu siêu tham số.
+
+**Trạng thái hoàn tất:** `BLOCKED_PENDING_APPROVAL`, chưa phải `READY_FOR_SUBMISSION`. Repo GitHub hiện public và URL chứa thông tin định danh; chưa có bằng chứng Coach chấp thuận ngoại lệ theo [SUBMISSION.md](SUBMISSION.md). Không push khi chưa chốt quyền sử dụng AI, ngoại lệ riêng tư và đúng đích nộp. Audit từng tiêu chí nằm trong [docs/qa/rubric_audit.md](docs/qa/rubric_audit.md).
 
 ## 1. Dữ liệu
 
