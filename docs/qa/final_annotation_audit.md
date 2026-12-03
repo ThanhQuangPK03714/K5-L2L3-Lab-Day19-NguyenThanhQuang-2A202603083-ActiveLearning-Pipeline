@@ -4,6 +4,8 @@
 
 Reviewed all 30 test, 20 round 0, 15 round 1, and 15 round 2 images against the official XML. Original and official annotation overlays were compared for all 80 at overview scale. The 42 boxes with heights from 16 to under 19 px were enumerated from current XML and inspected in enlarged crops. The issue log gives detailed findings for priority cases, with selected native-resolution crops and overlays. XML, class, geometry, split, selection, and hash checks were run. Model proposals were treated as candidates only. This AI-assisted review is not an independent human ground-truth audit and cannot prove 100% completeness or localization accuracy.
 
+In the final completion pass, all 20 local full-frame sheets (80 original/overlay pairs) and all four small-box sheets (42 candidates) were reopened. No new unambiguous correction was identified in this overview pass. It did not include native-resolution edge measurements for every one of the 274 boxes; ambiguous objects and edge-sensitive cases remain explicitly listed, and the locked test is unchanged.
+
 ## Counts and hashes
 
 | Split | Images | Car | Truck | Pedestrian | Boxes | XML SHA-256 |

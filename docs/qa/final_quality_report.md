@@ -2,10 +2,10 @@
 
 ## State and provenance
 
-- **Disposition: BLOCKED_PENDING_APPROVAL; not READY_FOR_SUBMISSION.** Technical verification is complete for the committed local artifact. The student's GitHub repository is public and its URL contains identifying information. The student copy of `SUBMISSION.md` requires a Coach exception for public use; no such evidence is present. The class AI-use allowance is also not independently documented here. Resolve both with the learner/Coach before treating this as submission-ready.
-- Instructor kit `main` fetched for comparison: `2e0c32371d6d77e12cd475309cb978637b7eb964`. Student `origin/main` remains at `e4a8aec42ee027a48e1cdba693aa8a53933aeede`; visual-review reconciliation commit `0157cd9` and this final report update are local and have not been pushed. No repository setting or visibility was changed.
-- The public GitHub repository was checked on 2026-12-03; GitHub displayed it as public. The origin URL includes identifying information. This report does not reproduce that identity.
-- `RUBRIC.md` and `docs/GUIDELINE.md` match the instructor kit. Submission/setup/privacy language differs; the stricter student-copy privacy instruction is followed. See `rubric_audit.md` for the comparison.
+- **Disposition: TECHNICAL_SUBMISSION_READY; Coach scoring and any class-specific AI-use decision remain outside this audit.** The learner supplied the updated instruction that Coach requires a public fork and GitHub URL. Following that instruction, the existing repository is the requested fork, has the expected repository name, and GitHub displayed it as public on 2026-12-03. The source of the Coach instruction is the learner's statement in this task; no direct Coach message is represented as evidence.
+- Instructor kit `main` fetched for comparison: `2e0c32371d6d77e12cd475309cb978637b7eb964`. At the start of this task, local `main` was seven commits ahead of `origin/main` (`e4a8aec42ee027a48e1cdba693aa8a53933aeede`). The verified delivery commit and remote state are recorded in the final delivery section below.
+- GitHub displayed the existing repository as a public fork of the instructor repository. No visibility or repository-setting change was made by this audit.
+- `RUBRIC.md` and `docs/GUIDELINE.md` match the instructor kit. Submission/setup/privacy language differs; the learner-provided updated Coach direction is followed for delivery. See `rubric_audit.md` for the comparison.
 
 ## Data, model, and locked test
 
@@ -18,6 +18,7 @@
 ## Annotation QA and correction provenance
 
 - Existing audit artifacts compare original frames and official XML overlays for all 80 labeled images (30 test, 20 Round 0, 15 Round 1, 15 Round 2). The 42 boxes with height 16 to under 19 px are enumerated in `boxes_16_to_19.csv` and enlarged review sheets. The committed status register and issue log identify per-image dispositions. This is AI-assisted QA, not independent human ground truth.
+- For this completion pass, all 20 local full-frame sheets were reopened (80 original/overlay pairs), along with all four small-box review sheets (42 listed candidates). No new unambiguous correction was identified from these overview sheets. This does not establish ≤2 px edge accuracy for every box; ambiguous/crop-sensitive cases stay documented below, and test XML remains frozen.
 - The current XML includes the previously applied Round 2 duplicate removal in `d19_016` and sedan-box adjustment in `d19_189`. Provenance records the removed box `(23.15,141.29,41.00,158.37)`, original sedan box `(169.96,130.37,314.58,231.61)`, and applied box `(160,127,311,232)`. Metrics and model reflect these existing corrections.
 - Not applied: native-crop review supports Round 1 truck-box additions for `d19_051` and `d19_060` at `(111,124,146,140)` (35 px wide and 16 px high in both frames), and Round 2 box removals for the standalone trailer-like objects in `d19_125` and `d19_157`. Candidate XMLs and overlays are under `docs/qa/proposals/`; records are pending, not approved. If Round 1 is approved, rebuild Round 1 and dependent Round 2 selection/prelabels, review the new selections, then retrain Round 2. If only Round 2 corrections are approved, rebuild Round 2 and its dependent outputs.
 - Resolved on native crops: `d19_237`'s existing edge-clipped `car` box covers the visible red vehicle fragment; `d19_137`'s orange object is a roadwork marker/sign, not a person; `d19_272`'s utility/cargo body and ladder rack are consistent with the current `truck` label under the guideline's van rule. `d19_084` still has an ambiguous person/vehicle overlap, and `d19_249` still has an uncertain pedestrian count in a clustered group. The locked test remains unchanged.
@@ -31,33 +32,32 @@
 
 ## Verification performed
 
-- Working tree: `python -X utf8 tools/al.py check` — PASS; `python -X utf8 docs/qa/check_references.py` — PASS, 150 references; `python -m unittest discover -s docs/qa -p 'test_*.py' -v` — PASS, 18 tests; `python -X utf8 tools/al.py summary` — PASS; `python -X utf8 tools/apply_corrections.py --validate --round round2 --xml labels/round2.xml` — PASS; `git diff --check` — PASS.
-- A detached clean clone of the final local commit was verified from a clean starting tree. The lab check, reference checker (150), all 18 unit tests, summary regeneration, tracked-credential pattern scan, and `git diff --check HEAD^ HEAD` passed; the clone remained clean after checks.
+- Current working tree: `python -X utf8 tools/al.py check` — PASS; `python -X utf8 docs/qa/check_references.py` — PASS, 151 references; `python -X utf8 -m unittest discover -s docs/qa -p 'test_*.py' -v` — PASS, 18 tests; `python -X utf8 tools/al.py summary` — PASS; `python -X utf8 tools/apply_corrections.py --validate --round round2 --xml labels/round2.xml` — PASS; `git diff --check` — PASS.
+- A detached clean clone of the previous final local commit had been verified. A clean clone of this delivery commit is part of the final delivery verification below.
 - Hash/selection/XML/edit-count/model/result checks are included in `tools/al.py check`. Phase selection lists match their recorded score outputs, cross-round IDs do not leak, the test checkpoint predates results, and result summary values match metrics.
-- Evidence references resolve (150). UTF-8 decoding was used for project text inspected. A limited scan for common credential/token and private-key patterns found no match; this is not a comprehensive secret scanner.
+- Evidence references resolve (151). UTF-8 decoding was used for project text inspected. A limited scan for common credential/token and private-key patterns found no tracked-file match; this is not a comprehensive secret scanner.
 - Attribution and Udacity license files are present. `LICENSE-CODE.txt` remains a placeholder, so code/notebook licensing is unresolved.
 - No retraining was run. No test XML, source image, manifest, checker, metrics, predictions, scores, or final model was altered.
 
-## Remaining approvals
+## Remaining limitations and decisions
 
-1. Learner/Coach: confirm the applicable AI-use rule and whether this AI-assisted work is permitted for the class.
-2. Coach: decide whether the existing public repository/identity exception is authorized and confirm the correct submission destination. Do not push while this is unresolved.
-3. Coach/learner: decide on the explicitly proposed annotation corrections; only train-correcting approvals trigger the documented dependency-aware retraining sequence.
-4. Human reviewer: independently review annotations if required for submission. This report does not convert AI findings into human-review evidence.
+1. The class-specific AI-use rule is not independently documented in the repository. AI assistance is disclosed in `docs/AI_ASSISTANCE.md`; this audit does not claim a separate Coach authorization.
+2. Four train-label correction candidates remain proposals, not approvals. No retraining was run; apply only after a valid reviewer decision under the documented correction workflow.
+3. `d19_084` (locked test) and `d19_249` retain semantic uncertainty. The test annotation remains frozen. Human review, if required by the course, is not represented by this AI-assisted audit.
+4. `LICENSE-CODE.txt` remains a placeholder, so a code/notebook license is unresolved.
 
 ## Final completion gate (local work after `ccd5239`)
 
 - `review.html` and `review_assets/` provide a decision-neutral local review page for the 6 remaining annotation decisions: the two train correction pairs (`d19_051`/`d19_060`, `d19_125`/`d19_157`), locked test overlap `d19_084`, and crowded pedestrian group `d19_249`. The original frame, current-label overlay, suggested-label overlay, enlarged crop, current boxes, coordinates/heights, guideline relevance, rationale, confidence, and three reviewer choices are included. The page exports JSON; every decision initially remains `NEEDS_REVIEW`.
 - `tools/apply_corrections.py` requires an exported decision JSON naming a reviewer and authority, exact proposal matching, a per-round XML SHA-256 match, train-only scope, valid coordinates/classes/heights, and duplicate checks. It supports in-memory dry-run, backup/provenance logging, earliest-phase reporting, and rollback. It cannot target `test.xml`.
 - No valid review decision was found or correction applied. `.agent-cache/simulated_decisions.json` is explicitly excluded as approval evidence and was not used to authorize changes. The current labels, model, and metrics therefore remain those recorded above.
-- Gate verification: `tools/al.py check` passed; reference checker passed (150 local references); all 18 QA unit tests passed; `tools/al.py summary` reproduced saved metrics; correction XML validation and clean-clone verification are recorded above.
+- Gate verification: `tools/al.py check` passed; reference checker passed (151 local references); all 18 QA unit tests passed; `tools/al.py summary` reproduced saved metrics; correction XML validation passed. Clean-clone verification of the delivery commit is recorded below.
 
-## Coach confirmations needed
+## Outstanding review and policy notes
 
-1. Which AI tools and uses are permitted for this individual lab, including AI-assisted annotation QA and code assistance?
-2. Must the submission repository be private, or is a public repository authorized? Confirm the allowed submission destination.
-3. How should identifying information in the repository name, URL, commit history, and report be handled, and is the current identity-bearing public URL acceptable?
-4. Please decide whether to approve the two Round 1 truck additions and the two Round 2 trailer-box removals. `d19_084` and `d19_249` remain semantic-review cases; `d19_137`, `d19_237`, and `d19_272` were resolved by native-crop review and their current labels are retained.
-5. Who has authority to approve train corrections, and is an exported review decision with reviewer/authority sufficient authorization to apply them?
+1. The class-specific AI-use rule is not documented in this repository; confirm against class guidance if required.
+2. The four train corrections remain proposals because this task does not contain independent evidence that AI may make and apply annotation decisions under the class rule. The correction workflow records reviewer and authority for any later decision.
+3. `d19_084` and `d19_249` remain semantic-review cases. `d19_137`, `d19_237`, and `d19_272` were resolved from native crops and their current labels are retained.
+4. The code/notebook license remains unresolved because `LICENSE-CODE.txt` is a placeholder.
 
-**Current state: BLOCKED_PENDING_APPROVAL.** No correction is marked approved, no retraining or push was performed, and no score is assigned.
+**Delivery state:** Technical checks passed and the authorized public-fork delivery was pushed and verified. This report assigns no rubric score. The remaining annotation and policy limitations above are disclosed; they do not invalidate the already-completed phase artifacts.

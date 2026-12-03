@@ -2,7 +2,7 @@
 
 **Minh bạch về AI:** Người học ghi nhận đã được mentor cho phép sử dụng AI, nhưng repository không kèm bằng chứng độc lập về phạm vi cho phép; cần Coach/người học xác nhận quy định áp dụng trước khi nộp. AI hỗ trợ suy luận, huấn luyện, tạo gợi ý và rà nhãn theo ảnh cùng guideline; đây không phải là gán nhãn thủ công hay kiểm định ground truth độc lập bởi con người. Nhãn hiện chưa được một người rà độc lập toàn bộ. Không dùng bộ test để chọn model hoặc tối ưu siêu tham số.
 
-**Trạng thái hoàn tất:** `BLOCKED_PENDING_APPROVAL`, chưa phải `READY_FOR_SUBMISSION`. Repo GitHub hiện public và URL chứa thông tin định danh; chưa có bằng chứng Coach chấp thuận ngoại lệ theo [SUBMISSION.md](SUBMISSION.md). Không push khi chưa chốt quyền sử dụng AI, ngoại lệ riêng tư và đúng đích nộp. Audit từng tiêu chí nằm trong [docs/qa/rubric_audit.md](docs/qa/rubric_audit.md).
+**Trạng thái nộp bài:** Coach yêu cầu tạo fork public và nộp URL; người học đã cung cấp chỉ đạo này cho lần hoàn thiện cuối. Repo hiện tại là fork đúng từ kit giảng viên, đúng tên và GitHub xác nhận public. Nguồn xác nhận là thông tin người học cung cấp, không phải bằng chứng Coach trực tiếp trong repo. Quyền AI theo quy định riêng của lớp chưa được xác minh độc lập; mức hỗ trợ AI được khai báo tại [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md). Không tự nhận điểm rubric; audit tiêu chí ở [docs/qa/rubric_audit.md](docs/qa/rubric_audit.md).
 
 ## 1. Dữ liệu
 
@@ -50,6 +50,6 @@ Cộng lại 120/126 box pre-label được giữ nguyên trước correction QA
 - Metrics round2 ghi nhận test SHA-256 `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`; hash thực tế của `labels/test.xml` và `labels/test.sha256` khớp. Hash model `models/final.pt` khớp metrics: `19334eceffaeb3401b75143d9befde1d62282eb7aa3231bd155f1a2e48d7706c`. Ba hash training label theo từng vòng cũng khớp `results/round2/metrics.json`; xem báo cáo QC để biết giá trị đầy đủ.
 - Cấu hình lưu trong metrics: 50 epoch, imgsz 640, batch 8, freeze 23, AdamW, lr0 0.001, lrf 0.1, seed 19, deterministic bật. Phiên bản môi trường đã kiểm tra: Python 3.11.9, Ultralytics 8.4.215, PyTorch 2.9.1+cu128, Pillow 11.3.0, NumPy 2.2.6, OpenCV 5.1.0.95, PyYAML 6.0.2.
 - `data/LICENSE-UDACITY.txt` giữ thông báo MIT của Udacity. `data/ATTRIBUTION.md` nêu ảnh được trích từ bản Kaggle đã resize nhưng chưa xác minh được bản tải/người đăng cụ thể. `LICENSE-CODE.txt` hiện chỉ là chỗ nhắc giảng viên chọn giấy phép; giấy phép mã/notebook chưa được xác định.
-- `SUBMISSION.md` yêu cầu repo public phải dùng bí danh và loại thông tin định danh, trừ khi Coach xác nhận ngoại lệ rõ ràng. Chưa có bằng chứng về ngoại lệ áp dụng cho tên repo hiện tại; cần Coach hướng dẫn trước khi công khai hoặc nộp tiếp.
+- Bản `SUBMISSION.md` trong repo học viên còn ghi mặc định private và yêu cầu xử lý định danh khác với kit giảng viên. Chỉ đạo cập nhật do người học cung cấp là Coach yêu cầu public fork; báo cáo này ghi rõ xuất xứ đó và không sửa tài liệu giảng viên.
 - Không phát hiện token/khóa theo lượt quét mẫu các định dạng thường gặp; đây không thay thế dịch vụ secret scanning toàn diện.
 - Bộ test chỉ có 30 ảnh từ ba recording và mất cân bằng lớp. Các số đo phản ánh nhãn test hiện có, không chứng minh khả năng tổng quát hoặc ý nghĩa thống kê. Dừng ở round2 theo phạm vi bài; không dùng test để chọn hyperparameter hay model.

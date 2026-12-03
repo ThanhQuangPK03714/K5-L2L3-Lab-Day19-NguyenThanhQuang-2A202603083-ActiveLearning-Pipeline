@@ -1,6 +1,6 @@
 # Phương pháp hỗ trợ AI và khả năng tái lập
 
-Bài làm được thực hiện với AI Agent. Người học ghi nhận mentor đã cho phép sử dụng AI, nhưng repository không có tài liệu độc lập xác nhận phạm vi cho phép; cần xác nhận quy định lớp áp dụng trước khi nộp. Không ghi nhận thao tác AI là thao tác gán/duyệt thủ công của con người. Chưa có xác nhận của Coach về ngoại lệ public hoặc URL repo chứa thông tin định danh; không suy diễn rằng đã có ngoại lệ như vậy. Không thay lịch sử upstream, không đưa tên thật hoặc MSSV vào báo cáo; các commit mới dùng bí danh GitHub và noreply.
+Bài làm được thực hiện với AI Agent. Người học ghi nhận mentor đã cho phép sử dụng AI, nhưng repository không có tài liệu độc lập xác nhận phạm vi cho phép theo quy định lớp. Không ghi nhận thao tác AI là thao tác gán/duyệt thủ công của con người. Người học cung cấp chỉ đạo cập nhật của Coach yêu cầu public fork và nộp URL; ghi nhận đây là nguồn do người học cung cấp, không phải xác nhận Coach trực tiếp trong repo. Không thay lịch sử upstream; các commit mới dùng bí danh GitHub và noreply.
 
 ## Dữ liệu và nhãn
 
