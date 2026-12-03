@@ -35,6 +35,6 @@ Rubric source: [`RUBRIC.md`](../../RUBRIC.md). This audit records evidence and c
 ## Verification record
 
 - Current working tree: `python -X utf8 tools/al.py check` — PASS; `python -X utf8 docs/qa/check_references.py` — PASS (151 references); `python -X utf8 -m unittest discover -s docs/qa -p 'test_*.py' -v` — 18 tests PASS; `python -X utf8 tools/al.py summary` — PASS and matches stored metrics; `git diff --check` — PASS.
-- The delivery commit is verified from a detached clean clone below. The tracked-file credential-pattern scan returned no matches; it is a limited scan, not a comprehensive secret scanner.
+- The pushed delivery commit passed clean-clone checks: kit checker, 151-reference check, all 18 unit tests, and summary regeneration. The tracked-file credential-pattern scan returned no matches; it is a limited scan, not a comprehensive secret scanner. The final documentation follow-up is pushed to `origin/main` and its exact remote match is checked during release validation.
 - Source integrity: kit checker passed its checks over the source manifest and splits; test XML hash remains `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`. Detailed train-label and model hashes are in `docs/qa/final_quality_report.md` and the phase metrics.
 - This audit does not alter test XML, source images, manifest, metrics, predictions, scores, checker, or model. No score is assigned.

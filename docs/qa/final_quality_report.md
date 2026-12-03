@@ -61,3 +61,10 @@
 4. The code/notebook license remains unresolved because `LICENSE-CODE.txt` is a placeholder.
 
 **Delivery state:** Technical checks passed and the authorized public-fork delivery was pushed and verified. This report assigns no rubric score. The remaining annotation and policy limitations above are disclosed; they do not invalidate the already-completed phase artifacts.
+
+## GitHub delivery verification
+
+- The `origin` target is the requested student fork. `git push origin main` completed successfully on 2026-12-03; `git ls-remote origin refs/heads/main` matched the local delivery commit. GitHub displayed the repository as public and forked from the instructor kit.
+- A clean clone of the pushed `main` was checked: `tools/al.py check` passed, all 151 evidence references resolved, all 18 unit tests passed, and `tools/al.py summary` reproduced the saved metrics. The clean clone remained clean after validation.
+- `out/submission-7aeea63.zip` was regenerated from Git-tracked files and verified to contain exactly 474 tracked files, excluding ignored local QA/cache material. The final package for the current HEAD is regenerated after this report update.
+- The public-fork instruction is documented from the learner's statement, not represented as a direct Coach artifact. The repository's identifying URL was not copied into this report.
