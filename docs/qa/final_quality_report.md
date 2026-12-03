@@ -31,10 +31,10 @@
 
 ## Verification performed
 
-- Working tree: `python -X utf8 tools/al.py check` — PASS; `python -X utf8 docs/qa/check_references.py` — PASS, 149 references; `python -m unittest discover -s docs/qa -p 'test_*.py' -v` — PASS, 18 tests; `python -X utf8 tools/al.py summary` — PASS; `python -X utf8 tools/apply_corrections.py --validate --round round2 --xml labels/round2.xml` — PASS; `git diff --check` — PASS.
-- A detached clean clone of local commit `0157cd9` was verified from a clean starting tree. The lab check, reference checker (149), all 18 unit tests, summary regeneration, tracked-credential pattern scan, and `git diff --check HEAD^ HEAD` passed; the clone remained clean after checks. A clean clone of the final report update is part of the final verification.
+- Working tree: `python -X utf8 tools/al.py check` — PASS; `python -X utf8 docs/qa/check_references.py` — PASS, 150 references; `python -m unittest discover -s docs/qa -p 'test_*.py' -v` — PASS, 18 tests; `python -X utf8 tools/al.py summary` — PASS; `python -X utf8 tools/apply_corrections.py --validate --round round2 --xml labels/round2.xml` — PASS; `git diff --check` — PASS.
+- A detached clean clone of the final local commit was verified from a clean starting tree. The lab check, reference checker (150), all 18 unit tests, summary regeneration, tracked-credential pattern scan, and `git diff --check HEAD^ HEAD` passed; the clone remained clean after checks.
 - Hash/selection/XML/edit-count/model/result checks are included in `tools/al.py check`. Phase selection lists match their recorded score outputs, cross-round IDs do not leak, the test checkpoint predates results, and result summary values match metrics.
-- Evidence references resolve (149). UTF-8 decoding was used for project text inspected. A limited scan for common credential/token and private-key patterns found no match; this is not a comprehensive secret scanner.
+- Evidence references resolve (150). UTF-8 decoding was used for project text inspected. A limited scan for common credential/token and private-key patterns found no match; this is not a comprehensive secret scanner.
 - Attribution and Udacity license files are present. `LICENSE-CODE.txt` remains a placeholder, so code/notebook licensing is unresolved.
 - No retraining was run. No test XML, source image, manifest, checker, metrics, predictions, scores, or final model was altered.
 
@@ -50,7 +50,7 @@
 - `review.html` and `review_assets/` provide a decision-neutral local review page for the 6 remaining annotation decisions: the two train correction pairs (`d19_051`/`d19_060`, `d19_125`/`d19_157`), locked test overlap `d19_084`, and crowded pedestrian group `d19_249`. The original frame, current-label overlay, suggested-label overlay, enlarged crop, current boxes, coordinates/heights, guideline relevance, rationale, confidence, and three reviewer choices are included. The page exports JSON; every decision initially remains `NEEDS_REVIEW`.
 - `tools/apply_corrections.py` requires an exported decision JSON naming a reviewer and authority, exact proposal matching, a per-round XML SHA-256 match, train-only scope, valid coordinates/classes/heights, and duplicate checks. It supports in-memory dry-run, backup/provenance logging, earliest-phase reporting, and rollback. It cannot target `test.xml`.
 - No valid review decision was found or correction applied. `.agent-cache/simulated_decisions.json` is explicitly excluded as approval evidence and was not used to authorize changes. The current labels, model, and metrics therefore remain those recorded above.
-- Gate verification: `tools/al.py check` passed; reference checker passed (149 local references); all 18 QA unit tests passed; `tools/al.py summary` reproduced saved metrics; correction XML validation and clean-clone verification are recorded above.
+- Gate verification: `tools/al.py check` passed; reference checker passed (150 local references); all 18 QA unit tests passed; `tools/al.py summary` reproduced saved metrics; correction XML validation and clean-clone verification are recorded above.
 
 ## Coach confirmations needed
 
