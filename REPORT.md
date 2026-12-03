@@ -1,42 +1,51 @@
-# B?o c?o Day 19 ? Active learning
+# Báo cáo Day 19 — Active Learning
 
-**Minh b?ch v? AI:** B?i ???c th?c hi?n c?ng AI Agent theo ngo?i l? AI do Key Coach cho ph?p (ng??i h?c x?c nh?n). Agent ch?y suy lu?n v? hu?n luy?n tr?n m?y, t?o v? r? nh?n theo ?nh c?ng guideline. ??y kh?ng ph?i thao t?c g?n nh?n th? c?ng hay ki?m ??nh ground truth ??c l?p b?i con ng??i; ng??i h?c c?n xem l?i nh?n tr??c khi d?ng nh? d? li?u chu?n. Repository ???c gi? public theo x?c nh?n Coach m? ng??i h?c cung c?p. B?o c?o kh?ng ch?a th?ng tin c? nh?n.
+**Minh bạch về AI:** Bài làm có sử dụng AI Agent theo ngoại lệ đã được ghi nhận trong [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md). AI hỗ trợ suy luận, huấn luyện, tạo gợi ý và rà nhãn theo ảnh cùng guideline; đây không phải là gán nhãn thủ công hay kiểm định ground truth độc lập bởi con người. Nhãn hiện chưa được một người rà độc lập toàn bộ. Không dùng bộ test để chọn model hoặc tối ưu siêu tham số.
 
-## 1. D? li?u
+## 1. Dữ liệu
 
-- **Weight kh?i t?o:** `yolo26n.pt` (COCO), ch?n tr??c baseline v? ph? h?p b? nh? GPU 4 GB.
-- **Test:** 30 ?nh t? ba recording, 108 box: car 88, truck 7, pedestrian 13. B? test ???c ??ng b?ng v? commit tr??c baseline/train; SHA-256 c?a XML: `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`.
-- **V?ng 0:** d?ng nguy?n l?a ch?n `al.py init --seed 42` ? 20 ?nh chia ??u qua b?y recording c?a pool, tr?nh hai ?nh c?ng ?o?n c?ch nhau d??i 3 gi?y. C?ch l?y m?u t?o ?i?m b?t ??u ph? r?ng thay v? t?p trung v?o m?t ?o?n.
-- **Quy ??c di?n gi?i ???c ?p d?ng:** pickup c? th?ng th?p g?n `car`; xe k?o/?o?n trailer kh?ng g?n; xe bu?t ho?c shuttle c? l?n b?; camper kh?ng th?y r? xe k?o th? b?, motorhome t? h?nh g?n `car`. V? d? ?? ghi nh?n trong h? s? AI: pickup d19_037, d19_220; camper/motorhome d19_272. ??y l? c?ch di?n gi?i theo guideline v? ?nh, kh?ng ph?i ngo?i l? ???c Coach x?c nh?n ri?ng.
-- **T?nh to?n v?n d? li?u:** 288 ?nh 480?300 kh?p SHA-256 manifest; kh?ng c? ?nh tr?ng byte, test/pool kh?ng tr?ng recording.
+- **Weight khởi tạo:** `yolo26n.pt` (COCO), được chọn trước khi chạy baseline và phù hợp giới hạn GPU 4 GB.
+- **Bộ test:** 30 ảnh từ ba recording, gồm 108 box: 88 `car`, 7 `truck`, 13 `pedestrian`. XML test được khóa trước baseline/train; SHA-256 ghi trong `labels/test.sha256` và khớp XML hiện tại: `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`.
+- **Vòng 0:** giữ nguyên lựa chọn do `al.py init --seed 42` tạo: 20 ảnh phân bố qua các recording của pool, tránh chọn ảnh cùng recording cách nhau dưới 3 giây.
+- **Quy ước diễn giải đã áp dụng:** pickup thường gắn `car`; xe kéo/rơ-moóc đứng riêng không gắn; xe buýt/shuttle không gắn; camper không rõ xe kéo thì bỏ, motorhome tự hành gắn `car`. Ví dụ được ghi nhận trong hồ sơ AI gồm pickup ở `d19_037` và `d19_220`, motorhome ở `d19_272`. Đây là diễn giải theo guideline và ảnh, không phải ngoại lệ được Coach xác nhận riêng.
+- **Phân bố train cuối:** 50 ảnh, 167 box: 149 `car`, 7 `truck`, 11 `pedestrian`. Dữ liệu train mất cân bằng rõ rệt: `car` chiếm 89,2% box, `truck` 4,2%, `pedestrian` 6,6%.
+- 288 ảnh có kích thước 480 × 300. `python -X utf8 tools/al.py check` xác nhận cấu trúc và các kiểm tra dữ liệu của lab đạt.
 
-## 2. K?t qu? t?ng phase
+## 2. Kết quả theo phase
 
-| Model | ?nh train | mAP50 | Precision | Recall | F1 | AP50 car | AP50 truck | AP50 pedestrian |
+| Model | Ảnh train | mAP50 | Precision | Recall | F1 | AP50 car | AP50 truck | AP50 pedestrian |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | baseline | 0 | 0.648 | 0.816 | 0.741 | 0.777 | 0.842 | 0.465 | 0.635 |
 | round0 | 20 | 0.746 | 0.868 | 0.731 | 0.794 | 0.861 | 0.709 | 0.668 |
 | round1 | 35 | 0.768 | 0.882 | 0.833 | 0.857 | 0.911 | 0.752 | 0.642 |
 | round2 | 50 | 0.738 | 0.832 | 0.824 | 0.828 | 0.903 | 0.615 | 0.695 |
 
-??nh gi? d?ng c?ng test c? ??nh, c?ng weight kh?i t?o v? c?ng c?u h?nh 50 epoch, imgsz 640, batch 8, freeze 23, AdamW. K?t qu? train subset trong log kh?ng ???c d?ng thay cho ch? s? test.
+Các phase dùng cùng test, weight khởi tạo và cấu hình 50 epoch, imgsz 640, batch 8, freeze 23, AdamW. Model nộp `models/final.pt` là model round2. Theo `results/round2/metrics.json`, round2 có 89 TP, 18 FP và 19 FN trên test. Pedestrian recall là 7/13 = 53,85%. Truck AP50 giảm từ 0,752 ở round1 xuống 0,615 ở round2. Round2 mAP50 thấp hơn round1 (0,738 so với 0,768) nhưng cao hơn baseline (0,648).
 
-## 3. T?ng v?ng active learning
+## 3. Các vòng active learning và pre-label
 
-| V?ng | S? ?nh ?? duy?t / s? ?nh ???c ch?n | Box gi? / ch?nh / ??i l?p / th?m / x?a | ID ?nh b?t ??nh ti?u bi?u v? l? do |
+| Vòng | Ảnh đã duyệt / được chọn | Box giữ / chỉnh / đổi lớp / thêm / xóa | Ghi chú |
 |---|---:|---|---|
-| round1 | 15 / 15 | 68 / 0 / 0 / 1 / 4 | d19_051: ?? xu?t truck ch?ng l?n sedan; d19_060: c?c box ch?ng sai l?n c?m xe, c?n th?m pickup tr?ng ? m?p ?nh. |
-| round2 | 15 / 15 | 52 / 0 / 0 / 2 / 2 | d19_008: ng??i ?i b? c?nh SUV b? pre-label b? s?t; d19_133: xe t?i giao h?ng b? b? s?t; d19_093: bus b? g?n truck v? box truck tr?ng sedan. |
+| round1 | 15 / 15 | 68 / 0 / 0 / 1 / 4 | `d19_051` và `d19_060` cần chú ý phương tiện lớn bị che; các box hiển thị và trường hợp chưa rõ được ghi trong hồ sơ QC. |
+| round2 | 15 / 15 | 52 / 0 / 0 / 2 / 2 | `d19_008` được rà kỹ box SUV, bánh xe và phân lớp van; `d19_133` có xe tải giao hàng; `d19_093` có xe buýt và xe tải che khuất. |
 
-## 4. Ph?n t?ch
+Cộng lại 120/126 box pre-label được giữ nguyên; không có box nào được ghi nhận là chỉnh tọa độ hoặc đổi lớp. Thống kê này tự nó không chứng minh pre-label chính xác. Rà độc lập overlay 80 ảnh cho thấy có ảnh pre-label tốt, ảnh dễ nhầm do che khuất/kích thước nhỏ và các tình huống cần xem crop. Một lỗi nhãn test trùng box được phát hiện ở `d19_115`; do test đã khóa, không sửa XML hay tính lại metric trong đợt rà này. Chi tiết và trạng thái phân loại nằm ở [out/qa/final_review.md](out/qa/final_review.md).
 
-- T? baseline ??n round2, mAP50 t?ng 0.090 (0.648 ? 0.738). AP50 car t?ng 0.061 (0.842 ? 0.903), truck t?ng 0.150 (0.465 ? 0.615), pedestrian t?ng 0.060 (0.635 ? 0.695). Truck t?ng nhi?u nh?t nh?ng v?n th?p nh?t ? round2; test ch? c? 7 truck, n?n m?t s? l?i l?p/box l?m AP dao ??ng m?nh. Round1 ??t mAP50 cao nh?t (0.768); th?m nh?n kh?ng l?m metric t?ng ??u.
-- **B? s?t:** round2 c? 11 FN car, 2 FN truck v? 6 FN pedestrian. V? d? d19_266 c? ng??i trong c?m ng??i/xe ?ang b? che; d? ?o?n kh?ng kh?p m?t box pedestrian chu?n ? IoU 0.50. C?nh ??ng v? che khu?t c? th? l?m gi?m recall.
-- **Nh?n nh?m:** round2 c? 12 FP car, 3 FP truck v? 3 FP pedestrian. ? d19_253, m?t box pedestrian d? ?o?n v?o ng??i ng?i tr?n xe ??p t?i m?p ph?i; guideline kh?ng t?nh ng??i ?i xe ??p l? pedestrian. ??y l? m?t v? d? nh?m l?p/??i t??ng.
-- V?ng 0 ???c ch?n b?ng l?y m?u ph? recording v?i seed c? ??nh; Round1/2 do thu?t to?n uncertainty/diversity c?a lab ch?n sau model. C?c v?ng sau c? c? c?nh giao l?, xe xa/nh? v? xe ch?ng l?p nh? d19_008, d19_019, d19_133, kh?c m?c ti?u ph? r?ng c?a v?ng 0.
+## 4. Phân tích
 
-## 5. Gi?i h?n
+- Từ baseline đến round2, mAP50 tăng 0,090 (0,648 lên 0,738). Round1 đạt mAP50 cao nhất; việc thêm round2 không làm mọi chỉ số tăng. AP50 car tăng từ 0,842 lên 0,903, truck từ 0,465 lên 0,615, pedestrian từ 0,635 lên 0,695 khi so baseline với round2.
+- Round2 bỏ sót 11 car, 2 truck và 6 pedestrian. Pedestrian recall thấp (7/13); cảnh che khuất như `d19_266` làm đối tượng khó nhận diện và box có thể bị lệch IoU. Đây là các yếu tố có thể góp phần, chưa có thí nghiệm riêng để xác nhận quan hệ nhân quả.
+- Round2 có 12 FP car, 3 FP truck và 3 FP pedestrian. Ở `d19_253`, người ngồi trên xe đạp bị dự đoán là pedestrian; guideline không tính người đang đạp xe là pedestrian.
+- **Mất cân bằng lớp là một giả thuyết cần xem xét:** train có 149 car nhưng chỉ 7 truck và 11 pedestrian. Ít mẫu có thể khiến đại diện cho biến thể của truck/pedestrian kém hơn; riêng test cũng chỉ có 7 truck và 13 pedestrian nên AP/recall có thể dao động mạnh. Chưa có ablation cân bằng lớp để kết luận đây là nguyên nhân của biến động metric.
+- **Uncertainty sampling là một giả thuyết khác:** vòng chọn theo bất định/đa dạng có thể đưa ảnh giàu thông tin vào train nhưng không đảm bảo tăng tỷ lệ lớp hiếm. Chưa so sánh với chiến lược lấy mẫu đối chứng nên không thể kết luận lấy mẫu gây tăng hoặc giảm metric.
+- **Tương quan ảnh:** các ảnh từ cùng recording/chuỗi thời gian có thể gần giống nhau, làm giảm độ độc lập hiệu dụng của mẫu. Test chỉ gồm ba recording; kết quả không đại diện mọi điều kiện đường sá.
+- **Giới hạn ground truth:** nhãn được tạo/rà với hỗ trợ AI và chưa được kiểm định độc lập toàn bộ bởi người. Detector gợi ý cùng pretrained COCO có thể mắc lỗi tương quan; metric vì vậy phụ thuộc chất lượng nhãn. QC độc lập lần này phát hiện ít nhất một box trùng trong test, cần Coach hướng dẫn cách xử lý trước khi sửa.
 
-- Test ch? g?m 30 ?nh t? ba recording v? c? ph?n b? l?p l?ch (88 car, 7 truck, 13 pedestrian). C?c ?nh li?n k? c? t??ng quan th? gi?c; k?t qu? kh?ng ??i di?n m?i ?i?u ki?n ???ng s?, v? kh?ng ?? ?? k?t lu?n t?ng qu?t ho?c ? ngh?a th?ng k?.
-- D?ng sau round2 theo ph?m vi b?i; ?? hu?n luy?n v?i t?ng c?ng 50 ?nh m?i ???c ch?n. N?u c? th?m hai gi?, ?u ti?n m?t l??t ki?m ??nh ??c l?p b?i ng??i g?n nh?n tr?n test/box kh? v? ??i chi?u l?i c?c d? ?o?n sai; ch? ti?p t?c round3 n?u Coach/protocol y?u c?u.
-- C?c s? li?u th? hi?n ch?t l??ng so v?i nh?n test hi?n c?. V? nh?n ???c t?o/r? b?ng AI Agent v? ch?a c? audit ??c l?p c?a con ng??i, metric c?ng ch?u gi?i h?n v? ?? tin c?y ground truth.
+## 5. Cấu hình, tái lập và giới hạn
+
+- Metrics round2 ghi nhận test SHA-256 `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`; hash thực tế của `labels/test.xml` và `labels/test.sha256` khớp. Hash model `models/final.pt` khớp metrics: `baa1d84707e945185e08d5d12913ad1ccc2649767385ad3036923740dc1f7dd8`. Ba hash training label theo từng vòng cũng khớp `results/round2/metrics.json`; xem báo cáo QC để biết giá trị đầy đủ.
+- Cấu hình lưu trong metrics: 50 epoch, imgsz 640, batch 8, freeze 23, AdamW, lr0 0.001, lrf 0.1, seed 19, deterministic bật. Phiên bản môi trường đã kiểm tra: Python 3.11.9, Ultralytics 8.4.215, PyTorch 2.9.1+cu128, Pillow 11.3.0, NumPy 2.2.6, OpenCV 5.1.0.95, PyYAML 6.0.2.
+- `data/LICENSE-UDACITY.txt` giữ thông báo MIT của Udacity. `data/ATTRIBUTION.md` nêu ảnh được trích từ bản Kaggle đã resize nhưng chưa xác minh được bản tải/người đăng cụ thể. `LICENSE-CODE.txt` hiện chỉ là chỗ nhắc giảng viên chọn giấy phép; giấy phép mã/notebook chưa được xác định.
+- `docs/AI_ASSISTANCE.md` ghi nhận Coach cho phép repo public. Tuy nhiên `SUBMISSION.md` yêu cầu repo public phải loại họ tên thật và MSSV; slug của remote hiện tại vẫn chứa thông tin định danh. Trạng thái public và phạm vi Coach cho phép công khai thông tin đó chưa được xác minh độc lập trong lần audit này. Cần Coach xác nhận xử lý slug/trạng thái trước khi tiếp tục công khai hoặc nộp.
+- Không phát hiện token/khóa theo lượt quét mẫu các định dạng thường gặp; đây không thay thế dịch vụ secret scanning toàn diện.
+- Bộ test chỉ có 30 ảnh từ ba recording và mất cân bằng lớp. Các số đo phản ánh nhãn test hiện có, không chứng minh khả năng tổng quát hoặc ý nghĩa thống kê. Dừng ở round2 theo phạm vi bài; không dùng test để chọn hyperparameter hay model.
