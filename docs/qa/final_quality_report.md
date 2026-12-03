@@ -3,7 +3,7 @@
 ## Current workspace
 
 - Local branch: `main`; local `HEAD` at start of this QA pass: `2975eded79f4057532e70d20b74b77c4731766c9`.
-- The correction package is committed locally as `a38e5c3c6b7862c5818e36bc29faca30fe180665`. A fresh fetch and `git ls-remote` verified GitHub `main` at `2975eded79f4057532e70d20b74b77c4731766c9`; local `main` is one commit ahead and has no uncommitted changes.
+- The correction package is committed locally as `a38e5c3c6b7862c5818e36bc29faca30fe180665`. A fresh fetch and `git ls-remote` verified GitHub `main` at `2975eded79f4057532e70d20b74b77c4731766c9`; local `main` also contains the follow-up remote-verification report update.
 - Test annotations remain unchanged. Round 2 train annotations were corrected in `d19_016` (one duplicate removed) and `d19_189` (sedan box adjusted); total box count is now 274, down from 275.
 - Round 2 was retrained from `yolo26n.pt` using the recorded 50-epoch configuration. The model, metrics, scores, round3 selection, round3 prelabels, summary, and final model were regenerated. mAP50 is baseline 0.648, round 0 0.746, round 1 0.768, and corrected round 2 0.740.
 - Test XML SHA-256 remains `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`; `models/final.pt` SHA-256 is `19334eceffaeb3401b75143d9befde1d62282eb7aa3231bd155f1a2e48d7706c`.
