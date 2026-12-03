@@ -1,0 +1,721 @@
+[
+  {
+    "image_id": "d19_115",
+    "image": "d19_115.jpg",
+    "round": "test",
+    "status": "CONFIRMED_ERROR",
+    "action": "REMOVE_BOX",
+    "current_class": "car",
+    "proposed_class": null,
+    "current_box_index": 2,
+    "current_coordinates_xyxy": {
+      "xtl": 213.0,
+      "ytl": 128.0,
+      "xbr": 261.0,
+      "ybr": 163.0
+    },
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "The small box (213,128,261,163) lies over the windshield/upper body of the same sedan in box 0; no second vehicle is visible there. One object should have one box.",
+    "confidence": "high",
+    "coach_or_learner_confirmation": "Coach approval required; locked test; proposed preview removes box index 2.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_115.jpg",
+      "current_overlay": "evidence/overlays/d19_115.jpg",
+      "proposed_overlay": "evidence/proposed/d19_115.jpg",
+      "crop": "evidence/crops/d19_115.jpg"
+    }
+  },
+  {
+    "image_id": "d19_272",
+    "image": "d19_272.jpg",
+    "round": "test",
+    "status": "GUIDELINE_AMBIGUITY",
+    "action": "KEEP",
+    "current_class": "truck",
+    "proposed_class": null,
+    "current_box_index": 5,
+    "current_coordinates_xyxy": {
+      "xtl": 153.0,
+      "ytl": 118.0,
+      "xbr": 222.0,
+      "ybr": 193.0
+    },
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "White vehicle behind sedan has rear utility body and ladder rack consistent with cargo/service van/truck; the box should not be treated as definitively motorhome. Coach interpretation may help establish repeatable subtype policy.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Locked test; no edit.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_272.jpg",
+      "current_overlay": "evidence/overlays/d19_272.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_272.jpg"
+    }
+  },
+  {
+    "image_id": "d19_266",
+    "image": "d19_266.jpg",
+    "round": "test",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Full-frame original and current XML overlay compared; no additional high-confidence annotation defect identified in this pass.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "No change proposed.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_266.jpg",
+      "current_overlay": "evidence/overlays/d19_266.jpg",
+      "proposed_overlay": null,
+      "crop": null
+    }
+  },
+  {
+    "image_id": "d19_253",
+    "image": "d19_253.jpg",
+    "round": "test",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Full-frame original and current XML overlay compared; no additional high-confidence annotation defect identified in this pass.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "No change proposed.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_253.jpg",
+      "current_overlay": "evidence/overlays/d19_253.jpg",
+      "proposed_overlay": null,
+      "crop": null
+    }
+  },
+  {
+    "image_id": "d19_084",
+    "image": "d19_084.jpg",
+    "round": "test",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Full-frame original and current XML overlay compared; no additional high-confidence annotation defect identified in this pass.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "No change proposed.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_084.jpg",
+      "current_overlay": "evidence/overlays/d19_084.jpg",
+      "proposed_overlay": null,
+      "crop": null
+    }
+  },
+  {
+    "image_id": "d19_037",
+    "image": "d19_037.jpg",
+    "round": "test",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Full-frame original and current XML overlay compared; no additional high-confidence annotation defect identified in this pass.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "No change proposed.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_037.jpg",
+      "current_overlay": "evidence/overlays/d19_037.jpg",
+      "proposed_overlay": null,
+      "crop": null
+    }
+  },
+  {
+    "image_id": "d19_042",
+    "image": "d19_042.jpg",
+    "round": "test",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Full-frame original and current XML overlay compared; no additional high-confidence annotation defect identified in this pass.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "No change proposed.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_042.jpg",
+      "current_overlay": "evidence/overlays/d19_042.jpg",
+      "proposed_overlay": null,
+      "crop": null
+    }
+  },
+  {
+    "image_id": "d19_024",
+    "image": "d19_024.jpg",
+    "round": "test",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Full-frame original and current XML overlay compared; no additional high-confidence annotation defect identified in this pass.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "No change proposed.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_024.jpg",
+      "current_overlay": "evidence/overlays/d19_024.jpg",
+      "proposed_overlay": null,
+      "crop": null
+    }
+  },
+  {
+    "image_id": "d19_280",
+    "image": "d19_280.jpg",
+    "round": "test",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Full-frame original and current XML overlay compared; no additional high-confidence annotation defect identified in this pass.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "No change proposed.",
+    "evidence": {
+      "original": "../../../data/test/images/d19_280.jpg",
+      "current_overlay": "evidence/overlays/d19_280.jpg",
+      "proposed_overlay": null,
+      "crop": null
+    }
+  },
+  {
+    "image_id": "d19_137",
+    "image": "d19_137.jpg",
+    "round": "round0",
+    "status": "NEEDS_REVIEW",
+    "action": "NEEDS_REVIEW",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Orange shape near x265?280,y130?160 resembles roadwork marker/sign in this frame; no confident independent pedestrian confirmed. Existing pedestrian at x326 is present.",
+    "confidence": "low",
+    "coach_or_learner_confirmation": "Train round0; no change proposed.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_137.jpg",
+      "current_overlay": "evidence/overlays/d19_137.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_137.jpg"
+    }
+  },
+  {
+    "image_id": "d19_156",
+    "image": "d19_156.jpg",
+    "round": "round0",
+    "status": "NEEDS_REVIEW",
+    "action": "ADD_BOX",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Two dark vehicle shapes are partly visible at the extreme left; current XML has no box there. Need native-resolution confirmation of object identity and ?16 px height; do not infer hidden portions.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round0; no coordinates proposed pending exact edge measurement.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_156.jpg",
+      "current_overlay": "evidence/overlays/d19_156.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_156.jpg"
+    }
+  },
+  {
+    "image_id": "d19_234",
+    "image": "d19_234.jpg",
+    "round": "round0",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Right-edge sedan is boxed to image boundary; no separate unboxed right-side vehicle clearly distinguishable.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round0.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_234.jpg",
+      "current_overlay": "evidence/overlays/d19_234.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_234.jpg"
+    }
+  },
+  {
+    "image_id": "d19_197",
+    "image": "d19_197.jpg",
+    "round": "round0",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Dark road region checked; no additional vehicle with distinguishable ?16 px box confirmed.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round0.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_197.jpg",
+      "current_overlay": "evidence/overlays/d19_197.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_197.jpg"
+    }
+  },
+  {
+    "image_id": "d19_249",
+    "image": "d19_249.jpg",
+    "round": "round0",
+    "status": "NEEDS_REVIEW",
+    "action": "NEEDS_REVIEW",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Several people are clustered beside the truck; at least the visible separated people are boxed, but the crowded silhouettes make the count/individual edges uncertain.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round0.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_249.jpg",
+      "current_overlay": "evidence/overlays/d19_249.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_249.jpg"
+    }
+  },
+  {
+    "image_id": "d19_051",
+    "image": "d19_051.jpg",
+    "round": "round1",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Central mesh structure is trailer-like; guideline excludes standalone trailers. No clearly separable tow vehicle at center established. White vehicle at left is separately boxed.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round1.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_051.jpg",
+      "current_overlay": "evidence/overlays/d19_051.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_051.jpg"
+    }
+  },
+  {
+    "image_id": "d19_060",
+    "image": "d19_060.jpg",
+    "round": "round1",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Same central trailer-like structure as d19_051; no box added because no identifiable towing vehicle is visible.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round1.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_060.jpg",
+      "current_overlay": "evidence/overlays/d19_060.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_060.jpg"
+    }
+  },
+  {
+    "image_id": "d19_089",
+    "image": "d19_089.jpg",
+    "round": "round1",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "White van has windowed passenger-van appearance; car class is consistent with guideline.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round1.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_089.jpg",
+      "current_overlay": "evidence/overlays/d19_089.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_089.jpg"
+    }
+  },
+  {
+    "image_id": "d19_271",
+    "image": "d19_271.jpg",
+    "round": "round1",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Right-side white/cropped vehicle is represented by a box ending at its visible boundary; no omitted distinct car confirmed.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round1.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_271.jpg",
+      "current_overlay": "evidence/overlays/d19_271.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_271.jpg"
+    }
+  },
+  {
+    "image_id": "d19_188",
+    "image": "d19_188.jpg",
+    "round": "round1",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "White vehicle at right is a passenger pickup/vehicle and car class is consistent; cropped right-edge vehicle has its own box.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round1.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_188.jpg",
+      "current_overlay": "evidence/overlays/d19_188.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_188.jpg"
+    }
+  },
+  {
+    "image_id": "d19_177",
+    "image": "d19_177.jpg",
+    "round": "round1",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Parked vehicles on right are individually represented where separable; no confidently missed additional vehicle found.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round1.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_177.jpg",
+      "current_overlay": "evidence/overlays/d19_177.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_177.jpg"
+    }
+  },
+  {
+    "image_id": "d19_230",
+    "image": "d19_230.jpg",
+    "round": "round1",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Central object is visibly a road vehicle with wheels/body; current car box aligns with visible body. No detached trailer-only object confidently identified.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round1.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_230.jpg",
+      "current_overlay": "evidence/overlays/d19_230.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_230.jpg"
+    }
+  },
+  {
+    "image_id": "d19_125",
+    "image": "d19_125.jpg",
+    "round": "round2",
+    "status": "NEEDS_REVIEW",
+    "action": "NEEDS_REVIEW",
+    "current_class": "car",
+    "proposed_class": null,
+    "current_box_index": 0,
+    "current_coordinates_xyxy": {
+      "xtl": 232.68,
+      "ytl": 132.69,
+      "xbr": 277.55,
+      "ybr": 166.37
+    },
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Central dark frame-like object could be a trailer/equipment; guideline excludes standalone trailers and only permits a visible identifiable tow vehicle. Current crop does not establish a separate car.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round2; hold for Coach/human review.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_125.jpg",
+      "current_overlay": "evidence/overlays/d19_125.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_125.jpg"
+    }
+  },
+  {
+    "image_id": "d19_157",
+    "image": "d19_157.jpg",
+    "round": "round2",
+    "status": "NEEDS_REVIEW",
+    "action": "NEEDS_REVIEW",
+    "current_class": "car",
+    "proposed_class": null,
+    "current_box_index": 1,
+    "current_coordinates_xyxy": {
+      "xtl": 226.23,
+      "ytl": 138.12,
+      "xbr": 254.95,
+      "ybr": 162.54
+    },
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Central frame-like road object resembles the object in d19_125; trailer vs tow vehicle is not clear enough for a class decision from this frame.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round2; hold for Coach/human review.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_157.jpg",
+      "current_overlay": "evidence/overlays/d19_157.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_157.jpg"
+    }
+  },
+  {
+    "image_id": "d19_008",
+    "image": "d19_008.jpg",
+    "round": "round2",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "SUV box includes visible lower body/wheels; white vehicle at x43?104 has passenger-car/van appearance and car label is consistent with guideline.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round2.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_008.jpg",
+      "current_overlay": "evidence/overlays/d19_008.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_008.jpg"
+    }
+  },
+  {
+    "image_id": "d19_189",
+    "image": "d19_189.jpg",
+    "round": "round2",
+    "status": "HIGH_CONFIDENCE_SUSPECTED_ERROR",
+    "action": "REMOVE_BOX",
+    "current_class": "car",
+    "proposed_class": null,
+    "current_box_index": 0,
+    "current_coordinates_xyxy": {
+      "xtl": 168.09,
+      "ytl": 139.99,
+      "xbr": 189.92,
+      "ybr": 159.87
+    },
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Small box (168.09,139.99,189.92,159.87) is almost wholly within the large sedan box (169.96,130.37,314.58,231.61) and appears to cover the same sedan upper-left area. Confirm at native image before any change.",
+    "confidence": "medium-high",
+    "coach_or_learner_confirmation": "Train round2; proposed preview removes small box only; retain pending human confirmation.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_189.jpg",
+      "current_overlay": "evidence/overlays/d19_189.jpg",
+      "proposed_overlay": "evidence/proposed/d19_189.jpg",
+      "crop": "evidence/crops/d19_189.jpg"
+    }
+  },
+  {
+    "image_id": "d19_016",
+    "image": "d19_016.jpg",
+    "round": "round2",
+    "status": "NEEDS_REVIEW",
+    "action": "NEEDS_REVIEW",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Two left-edge boxes overlap/contain one another. The source suggests a vehicle partly cut/occluded by vegetation; determine whether both boxes refer to one vehicle before changing.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round2.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_016.jpg",
+      "current_overlay": "evidence/overlays/d19_016.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_016.jpg"
+    }
+  },
+  {
+    "image_id": "d19_237",
+    "image": "d19_237.jpg",
+    "round": "round2",
+    "status": "NEEDS_REVIEW",
+    "action": "NEEDS_REVIEW",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": 5,
+    "current_coordinates_xyxy": {
+      "xtl": 0.0,
+      "ytl": 141.27,
+      "xbr": 9.75,
+      "ybr": 173.96
+    },
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "A narrow box at the extreme left overlaps the larger left-edge car box; could be a second clipped vehicle or duplicate fragment. Visual resolution insufficient.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round2.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_237.jpg",
+      "current_overlay": "evidence/overlays/d19_237.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_237.jpg"
+    }
+  },
+  {
+    "image_id": "d19_093",
+    "image": "d19_093.jpg",
+    "round": "round2",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": null,
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Far-left vehicle is boxed; no clear additional truck body separated from other traffic.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round2.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_093.jpg",
+      "current_overlay": "evidence/overlays/d19_093.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_093.jpg"
+    }
+  },
+  {
+    "image_id": "d19_133",
+    "image": "d19_133.jpg",
+    "round": "round2",
+    "status": "VALID",
+    "action": "KEEP",
+    "current_class": "truck",
+    "proposed_class": null,
+    "current_box_index": 2,
+    "current_coordinates_xyxy": {
+      "xtl": 216.0,
+      "ytl": 104.0,
+      "xbr": 277.0,
+      "ybr": 167.0
+    },
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Truck box top at y104 tracks the visible upper body; no clear top-edge truncation seen in full-frame/crop.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Train round2.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_133.jpg",
+      "current_overlay": "evidence/overlays/d19_133.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_133.jpg"
+    }
+  },
+  {
+    "image_id": "d19_189",
+    "image": "d19_189.jpg",
+    "round": "round2",
+    "status": "NEEDS_REVIEW",
+    "action": "UPDATE_BOX",
+    "current_class": "car",
+    "proposed_class": null,
+    "current_box_index": 1,
+    "current_coordinates_xyxy": {
+      "xtl": 169.96,
+      "ytl": 130.37,
+      "xbr": 314.58,
+      "ybr": 231.61
+    },
+    "proposed_coordinates_xyxy": null,
+    "guideline": "docs/GUIDELINE.md ?1?3 (class, visible extent, threshold, occlusion, trailer); ?4?5 (visual review/duplicate checks)",
+    "reason": "Main sedan box bottom (y=231.61) may stop above the visible lower tire/bumper extent. The source crop suggests the silhouette may continue toward roughly y=242; exact boundary must be measured on the native image before proposing coordinates.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Round2 train label; verify lower edge in native pixels; do not use the approximate y?242 as a final coordinate.",
+    "evidence": {
+      "original": "../../../data/pool/images/d19_189.jpg",
+      "current_overlay": "evidence/overlays/d19_189.jpg",
+      "proposed_overlay": null,
+      "crop": "evidence/crops/d19_189.jpg"
+    }
+  },
+  {
+    "image_id": "d19_084",
+    "image": "d19_084.jpg",
+    "round": "test",
+    "status": "NEEDS_REVIEW",
+    "action": "NO_CHANGE_PENDING_REVIEW",
+    "current_class": "car/pedestrian",
+    "proposed_class": null,
+    "current_box_index": null,
+    "current_coordinates_xyxy": null,
+    "proposed_coordinates_xyxy": null,
+    "reason": "Nested/overlapping boxes at the right-edge sedan may represent a duplicate box or a person/vehicle behind it; the overview does not resolve the case.",
+    "confidence": "medium",
+    "coach_or_learner_confirmation": "Locked test; no edit proposed.",
+    "evidence": {
+      "current_overlay": "evidence/d19_084.jpg",
+      "crop": "evidence/d19_084.jpg"
+    }
+  }
+]

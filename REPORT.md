@@ -7,7 +7,7 @@
 - **Weight khởi tạo:** `yolo26n.pt` (COCO), được chọn trước khi chạy baseline và phù hợp giới hạn GPU 4 GB.
 - **Bộ test:** 30 ảnh từ ba recording, gồm 108 box: 88 `car`, 7 `truck`, 13 `pedestrian`. XML test được khóa trước baseline/train; SHA-256 ghi trong `labels/test.sha256` và khớp XML hiện tại: `da4194606a40206f0238fdff4dee54ada7ce476831858a42e46892f213d87776`.
 - **Vòng 0:** giữ nguyên lựa chọn do `al.py init --seed 42` tạo: 20 ảnh phân bố qua các recording của pool, tránh chọn ảnh cùng recording cách nhau dưới 3 giây.
-- **Quy ước diễn giải đã áp dụng:** pickup thường gắn `car`; xe kéo/rơ-moóc đứng riêng không gắn; xe buýt/shuttle không gắn; camper không rõ xe kéo thì bỏ, motorhome tự hành gắn `car`. Ví dụ được ghi nhận trong hồ sơ AI gồm pickup ở `d19_037` và `d19_220`, motorhome ở `d19_272`. Đây là diễn giải theo guideline và ảnh, không phải ngoại lệ được Coach xác nhận riêng.
+- **Quy ước diễn giải đã áp dụng:** pickup thường gắn `car`; xe kéo/rơ-moóc đứng riêng không gắn; xe buýt/shuttle không gắn. Guideline không quy định rõ motorhome. Ở `d19_272`, giữ nhãn `truck` hiện có cho xe có thân tiện ích/thang nóc; trường hợp cần Coach xác nhận để áp dụng nhất quán. Pickup ở `d19_037` và `d19_220` được gắn `car` theo guideline.
 - **Phân bố train cuối:** 50 ảnh, 167 box: 149 `car`, 7 `truck`, 11 `pedestrian`. Dữ liệu train mất cân bằng rõ rệt: `car` chiếm 89,2% box, `truck` 4,2%, `pedestrian` 6,6%.
 - 288 ảnh có kích thước 480 × 300. `python -X utf8 tools/al.py check` xác nhận cấu trúc và các kiểm tra dữ liệu của lab đạt.
 
@@ -29,7 +29,7 @@ Các phase dùng cùng test, weight khởi tạo và cấu hình 50 epoch, imgsz
 | round1 | 15 / 15 | 68 / 0 / 0 / 1 / 4 | `d19_051` và `d19_060` cần chú ý phương tiện lớn bị che; các box hiển thị và trường hợp chưa rõ được ghi trong hồ sơ QC. |
 | round2 | 15 / 15 | 52 / 0 / 0 / 2 / 2 | `d19_008` được rà kỹ box SUV, bánh xe và phân lớp van; `d19_133` có xe tải giao hàng; `d19_093` có xe buýt và xe tải che khuất. |
 
-Cộng lại 120/126 box pre-label được giữ nguyên; không có box nào được ghi nhận là chỉnh tọa độ hoặc đổi lớp. Thống kê này tự nó không chứng minh pre-label chính xác. Rà độc lập overlay 80 ảnh cho thấy có ảnh pre-label tốt, ảnh dễ nhầm do che khuất/kích thước nhỏ và các tình huống cần xem crop. Một lỗi nhãn test trùng box được phát hiện ở `d19_115`; do test đã khóa, không sửa XML hay tính lại metric trong đợt rà này. Chi tiết và trạng thái phân loại nằm ở [out/qa/final_review.md](out/qa/final_review.md).
+Cộng lại 120/126 box pre-label được giữ nguyên; không có box nào được ghi nhận là chỉnh tọa độ hoặc đổi lớp. Thống kê này tự nó không chứng minh pre-label chính xác. Lượt rà AI đã so sánh ảnh gốc và overlay XML cho cả 80 ảnh, đồng thời lập hồ sơ chi tiết cho các trường hợp cần xem thêm. Một box trùng có độ tin cậy cao được phát hiện ở `d19_115`; test vẫn khóa và không có metric nào được tính lại. `d19_084` và một số ảnh train còn có chồng lấn cần người xác nhận. Phương pháp, trạng thái theo ảnh và đề xuất được ghi tại [docs/qa/final_annotation_audit.md](docs/qa/final_annotation_audit.md). Đây không phải là kiểm định ground truth độc lập bởi con người.
 
 ## 4. Phân tích
 
